@@ -5,25 +5,32 @@ h1: 'Terugleverkosten: waarom u betaalt om stroom terug te leveren'
 zoekintentie: 'Wat zijn terugleverkosten, waarom rekent mijn leverancier die, en hoeveel scheelt dat mij?'
 gepubliceerd: '2026-08-14'
 cluster: 'basis'
-gecontroleerd: '2026-10-08'
+gecontroleerd: '2026-12-02'
 kortAntwoord: >-
-      Terugleverkosten zijn een vast bedrag dat sommige energieleveranciers
-      rekenen omdat u stroom aan het net teruglevert; ze staan los van de
-      vergoeding die u per kWh ontvangt. Ze drukken uw opbrengst ongeacht
-      het aantal zonuren. Hoe meer van uw zonnestroom u zelf verbruikt, hoe
-      kleiner het effect.
+      Terugleverkosten zijn kosten die veel energieleveranciers rekenen
+      omdat u stroom aan het net teruglevert. Vanaf 1 januari 2027 mogen dat
+      alleen kosten zijn die de leverancier echt maakt, moet hij uitleggen
+      hoe hij ze berekent en staat op de factuur wat ze per teruggeleverde
+      kWh bedroegen. Ze worden verrekend met uw terugleververgoeding; zijn
+      de kosten hoger, dan kost terugleveren u geld. Hoe meer van uw
+      zonnestroom u zelf verbruikt, hoe kleiner het effect.
 faq:
   - vraag: 'Wat zijn terugleverkosten precies?'
     antwoord: >-
-      Terugleverkosten zijn een vast bedrag per maand of per jaar dat
-      sommige energieleveranciers rekenen aan klanten met zonnepanelen die
-      stroom aan het net terugleveren. Ze staan los van de
-      terugleververgoeding per kWh.
+      Kosten die energieleveranciers rekenen aan klanten met zonnepanelen
+      die stroom aan het net terugleveren. Tot en met 2026 was dat meestal
+      een vast bedrag per maand of een staffel. Vanaf 1 januari 2027 moet de
+      leverancier uitleggen hoe hij de kosten berekent en op de factuur
+      vermelden wat ze per teruggeleverde kWh waren. Terugleverkosten en
+      terugleververgoeding worden met elkaar verrekend.
   - vraag: 'Mag mijn leverancier zomaar terugleverkosten rekenen?'
     antwoord: >-
-      Ja, dat mag, zolang de kosten duidelijk in het contract en de
-      tarieven staan. Bij een vast contract kunnen ze niet tussentijds
-      worden ingevoerd; bij verlenging of een nieuw contract wel.
+      Ja, dat mag. Vanaf 1 januari 2027 gelden wel regels: het mogen alleen
+      kosten zijn die de leverancier echt maakt om uw teruggeleverde stroom
+      te verwerken, hij moet bij een contractaanbod uitleggen hoe hij ze
+      berekent en op de factuur staat wat ze per kWh waren. Bij een contract
+      met vaste tarieven mag de leverancier de afgesproken tarieven niet
+      tussentijds wijzigen; bij verlenging of een nieuw contract wel.
   - vraag: 'Hoe hoog zijn terugleverkosten gemiddeld?'
     antwoord: >-
       Dat verschilt sterk per leverancier en per hoeveelheid teruglevering.
@@ -46,9 +53,8 @@ faq:
   - vraag: 'Verlagen thuisbatterijen de terugleverkosten?'
     antwoord: >-
       Indirect wel: een batterij verlaagt de hoeveelheid stroom die u
-      teruglevert. Bij leveranciers met een staffel op basis van
-      teruglevering kunt u daardoor in een lagere of zelfs de laagste
-      categorie vallen.
+      teruglevert. Rekent uw leverancier de kosten per teruggeleverde kWh of
+      met een staffel, dan betaalt u daardoor minder terugleverkosten.
 ---
 
 import {
@@ -70,8 +76,8 @@ import {
 Deze pagina gaat over beide, want samen bepalen zij wat teruglevering u per
 saldo oplevert of kost.
 
-Naast het naderende [einde van de salderingsregeling](/saldering-stopt-2027/)
-is er een tweede ontwikkeling die het rendement van zonnepanelen drukt:
+Naast het [einde van de salderingsregeling](/saldering-stopt-2027/) per
+1 januari 2027 is er een tweede ontwikkeling die het rendement van zonnepanelen drukt:
 **terugleverkosten**. Steeds meer energieleveranciers brengen kosten in
 rekening bij klanten die stroom aan het net terugleveren. In dit artikel
 leest u waarom deze kosten bestaan, hoe ze worden berekend en wat u eraan
@@ -79,8 +85,8 @@ kunt doen.
 
 ## Wat zijn terugleverkosten?
 
-Terugleverkosten zijn een vast bedrag dat uw energieleverancier rekent omdat
-u stroom invoedt op het net. Ze staan los van twee andere begrippen die er
+Terugleverkosten zijn kosten die uw energieleverancier rekent omdat u
+stroom invoedt op het net. Ze zijn iets anders dan twee begrippen die er
 vaak mee worden verward:
 
 - **De terugleververgoeding**: het bedrag per kWh dat u *ontvangt* voor
@@ -88,24 +94,33 @@ vaak mee worden verward:
 - **De energiebelasting en netbeheerkosten**: die betaalt u sowieso, met of
   zonder zonnepanelen.
 
-Terugleverkosten worden meestal berekend als een vast bedrag per maand,
+Tot en met 2026 rekenden leveranciers meestal een vast bedrag per maand,
 vaak in staffels: hoe meer kWh u per jaar teruglevert, hoe hoger het
-maandbedrag. In onze rekenaar gebruiken wij een indicatief gemiddelde van
+maandbedrag. Vanaf 1 januari 2027 gelden er wettelijke regels. Het mogen
+alleen kosten zijn die de leverancier echt maakt om uw teruggeleverde
+stroom te verwerken. Bij een contractaanbod moet hij uitleggen hoe hij de
+terugleverkosten berekent, en op de factuur moet staan hoe hoog de kosten
+per teruggeleverde kWh waren. De terugleververgoeding en de
+terugleverkosten worden tegen elkaar weggestreept: blijven er per saldo
+kosten over, dan kost terugleveren u geld. In onze rekenaar gebruiken wij een indicatief gemiddelde van
 € {TERUGLEVERKOSTEN_JAAR} per jaar; het werkelijke bedrag verschilt per
 leverancier en per situatie.
 
 ## Hoe worden terugleverkosten berekend?
 
 Er bestaat geen landelijke formule: elke leverancier kiest zijn eigen
-opzet. De rekenstappen zijn wel steeds dezelfde.
+opzet, binnen de regels die vanaf 1 januari 2027 gelden. De rekenstappen
+zijn wel steeds dezelfde.
 
 1. **Bepaal hoeveel u teruglevert.** Dat is uw jaarproductie min de stroom
    die u direct zelf verbruikt. Alleen dat overschot telt mee.
-2. **Zoek op welk model uw leverancier hanteert.** Dat is meestal een vast
-   bedrag per maand, of een staffel waarin het maandbedrag meestijgt met
-   het aantal teruggeleverde kilowattuur per jaar.
+2. **Zoek op welk model uw leverancier hanteert.** Dat kan een vast bedrag
+   per maand zijn, een staffel waarin het maandbedrag meestijgt met het
+   aantal teruggeleverde kilowattuur per jaar, of een bedrag per kWh. Vanaf
+   1 januari 2027 moet de leverancier dit bij een contractaanbod uitleggen.
 3. **Reken om naar een jaarbedrag.** Een maandbedrag vermenigvuldigt u met
-   twaalf; een staffelbedrag geldt pas vanaf de grens van uw staffel.
+   twaalf; een staffelbedrag geldt pas vanaf de grens van uw staffel; een
+   bedrag per kWh vermenigvuldigt u met uw jaarlijkse teruglevering.
 4. **Zet er tegenover wat u ontvangt.** Voor elke teruggeleverde kilowattuur
    krijgt u een terugleververgoeding. In onze berekening is dat het
    wettelijke minimum: {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale
@@ -133,9 +148,9 @@ zonnestroom zo groot geworden dat het op zonnige dagen tot problemen leidt:
 - **Onbalans- en inkoopkosten.** Op zonnige middagen is er vaak meer stroom
   dan vraag. De groothandelsprijs is dan laag of zelfs negatief, terwijl de
   leverancier uw stroom wel moet afnemen en verhandelen.
-- **Salderingskosten.** Zolang er gesaldeerd wordt, moet de leverancier uw
-  teruggeleverde stroom verrekenen tegen het volle tarief, ook al is die
-  stroom op het moment van productie weinig waard.
+- **Salderingskosten (tot en met 2026).** Zolang er gesaldeerd werd, moest
+  de leverancier uw teruggeleverde stroom verrekenen tegen het volle tarief,
+  ook al was die stroom op het moment van productie weinig waard.
 - **Administratie en profielkosten.** Klanten met invoeding vragen een
   ander inkoopprofiel dan klanten zonder panelen.
 
@@ -175,7 +190,7 @@ tarievenblad, gebruik dan dat woord of "kosten voor teruglevering"; op
 
 Ja, en sterk. Dit is geen vast landelijk tarief maar een commerciële keuze
 van elke leverancier afzonderlijk, en die keuze verandert ook nog eens door
-de tijd. Wat wij zien terugkomen:
+de tijd. Wat wij tot en met 2026 zagen terugkomen:
 
 - **Geen terugleverkosten**, maar de kosten verwerkt in het leveringstarief
   of het vastrecht.
@@ -183,11 +198,16 @@ de tijd. Wat wij zien terugkomen:
 - **Een staffel**: het maandbedrag stijgt met het aantal kilowattuur dat u
   per jaar teruglevert.
 
+Vanaf 1 januari 2027 moet elke leverancier uitleggen hoe hij de
+terugleverkosten berekent en ze per teruggeleverde kWh op de factuur
+vermelden. Welke opzet leveranciers daarvoor kiezen, hebben wij nog niet
+per leverancier gecontroleerd.
+
 Wat u in uw eigen contract nakijkt:
 
 - het tarievenblad of de leveringsovereenkomst, op het woord
   "terugleverkosten" of "kosten voor teruglevering";
-- of het bedrag **per maand of per jaar** geldt;
+- of het bedrag **per maand, per jaar of per kWh** geldt;
 - of er een **staffel** is, en bij welk aantal kilowattuur de volgende
   grens ligt;
 - of het bedrag tijdens uw looptijd kan wijzigen, of pas bij verlenging.
@@ -205,12 +225,12 @@ per kilowattuur.
 ## Wat betekent dit voor uw rendement?
 
 Voor het rendement van uw zonnepanelen telt uiteindelijk één som: wat uw
-opgewekte stroom u oplevert, minus wat het u kost. Terugleverkosten verlagen
-de opbrengst met een vast bedrag per jaar, ongeacht hoeveel zonuren er
-waren. Gecombineerd met het einde van de saldering ontstaat zo een dubbel
-effect: u krijgt minder voor elke teruggeleverde kWh (tot 1 januari 2030
-minimaal {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale leveringstarief) én u betaalt een vast
-bedrag om überhaupt terug te mogen leveren.
+opgewekte stroom u oplevert, minus wat het u kost. Gecombineerd met het
+einde van de saldering ontstaat een dubbel effect: u krijgt minder voor
+elke teruggeleverde kWh (tot 1 januari 2030 minimaal
+{pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale leveringstarief), en daar
+gaan de terugleverkosten nog vanaf. Zijn de kosten hoger dan de vergoeding,
+dan kost terugleveren u per saldo geld.
 
 Hoe groter het deel van uw productie dat u zelf verbruikt, hoe kleiner beide
 effecten. Zelfverbruik is daarmee de belangrijkste hefboom die u zelf in
@@ -222,8 +242,8 @@ handen heeft.
   wasmachine, droger, vaatwasser, laadpaal, boiler — kunt u overdag laten
   draaien, handmatig of met timers en slimme stekkers.
 - **Overweeg een thuisbatterij.** Een batterij vangt het middagoverschot op
-  en verlaagt daarmee direct uw teruglevering. Bij leveranciers met
-  staffels kan dat ook het vaste maandbedrag verlagen. Of dat in uw
+  en verlaagt daarmee direct uw teruglevering. Rekent uw leverancier per
+  kWh of met staffels, dan dalen daarmee ook uw terugleverkosten. Of dat in uw
   situatie rendabel is, leest u op de pagina over
   [thuisbatterij-rendement](/thuisbatterij-rendement/); welke maat daarbij
   past, staat op
@@ -235,6 +255,13 @@ handen heeft.
 ## Bereken het effect voor uw situatie
 
 Onze rekenaar neemt de terugleverkosten mee in de berekening van uw verlies
-na 2027 en van de besparing met een thuisbatterij. Zo ziet u in één
+zonder saldering en van de besparing met een thuisbatterij. Zo ziet u in één
 oogopslag wat deze ontwikkelingen voor úw huishouden betekenen — met alle
 aannames transparant op de pagina [uitgangspunten](/uitgangspunten/).
+
+### Bronnen
+
+- Rijksoverheid, "Salderingsregeling" — geraadpleegd op 2 december 2026:
+  [rijksoverheid.nl](https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling)
+- ACM, "Salderen en terugleveren" — geraadpleegd op 2 december 2026:
+  [consument.acm.nl](https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen)

@@ -26,7 +26,7 @@ export interface JuridischeWaarde {
 export const JURIDISCHE_WAARDEN: JuridischeWaarde[] = [
   {
     tekst: '0,8 kW',
-    wat: 'Registratiedrempel voor elektriciteitsopslageenheden (vermogen, niet capaciteit) uit de Netcode Elektriciteit',
+    wat: 'Registratiedrempel voor elektriciteitsopslageenheden (vermogen, niet capaciteit) uit de Systeemcode elektriciteit 2026, art. 2.9 lid 3 (Stcrt. 2026, 4089; daarvoor de Netcode Elektriciteit)',
     bron: 'https://www.rvo.nl/onderwerpen/netcongestie/registreer-uw-batterijsysteem',
   },
   {
@@ -61,7 +61,7 @@ export const JURIDISCHE_WAARDEN: JuridischeWaarde[] = [
     bron: 'https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw',
   },
   {
-    tekst: '5 voorwaarden',
+    tekst: '6 voorwaarden',
     wat: 'Aantal voorwaarden van de Belastingdienst voor btw-teruggaaf op een thuisbatterij',
     bron: 'https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw',
   },

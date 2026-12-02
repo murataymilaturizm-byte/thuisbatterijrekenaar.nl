@@ -62,20 +62,12 @@ const BASISLIJN: Record<string, number> = {
   // de zorg niet. Bewust gemeld en blijven staan; besluit ligt bij de
   // eigenaar.
   'vage-hoeveelheid': 1,
-  // 20 oktober 2026: vier pagina's, en ze vallen in twee soorten.
-  //
-  // Terecht geen externe bron — het Bronnenblok zegt zelf waarom:
-  //   thuisbatterij-huurwoning-en-vve.mdx, thuisbatterij-verzekering.mdx
-  //   ("voor huurrecht/verzekeringsvoorwaarden bestaat geen centrale
-  //   officiële bron" — de lezer wordt naar zijn eigen contract gestuurd).
-  //   Precies waarom deze poort geel is en niet rood.
-  //
-  // Wél hetzelfde gebrek als in de concepten — alleen eigen pagina's als
-  // "bron", een rondje om onszelf:
-  //   thuisbatterij-bij-vast-contract.mdx, welke-capaciteit-thuisbatterij.mdx
-  //
-  // Gemeld, niet gerepareerd; het besluit ligt bij de eigenaar.
-  'externe-bron': 4,
+  // 2 december 2026: nul. Na de feitencheck heeft elke gepubliceerde pagina
+  // minstens één externe bron (huurwoning en verzekering kregen VvE Belang,
+  // Verbond van Verzekeraars en Brandweer; vast-contract en welke-capaciteit
+  // Milieu Centraal). De ratel staat daarom op 0: een nieuwe pagina zonder
+  // externe bron valt meteen op.
+  'externe-bron': 0,
 };
 
 const bekendeWaarden = Object.values(alleConstanten)

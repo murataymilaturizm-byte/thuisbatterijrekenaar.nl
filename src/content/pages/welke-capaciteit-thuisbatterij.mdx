@@ -1,12 +1,12 @@
 ---
 title: 'Welke capaciteit thuisbatterij past bij mijn huishouden?'
-description: 'Hoeveel kWh heeft u nodig? Wij rekenen alle maten door en leggen de derde grens uit die concurrenten weglaten: ook ontladen kost capaciteit.'
+description: 'Hoeveel kWh heeft u nodig? Wij rekenen alle maten door en laten zien welke van drie grenzen bij u knelt: uw overschot, de batterij of uw verbruik buiten zonuren.'
 h1: 'Welke capaciteit thuisbatterij past bij mijn huishouden?'
 gepubliceerd: '2026-09-08'
 cluster: 'basis'
 zoekintentie: 'Hoeveel kWh heb ik nodig, en levert een grotere batterij meer op?'
 published: true
-gecontroleerd: '2026-10-08'
+gecontroleerd: '2026-12-02'
 gegenereerd: '2026-09-08'
 aiGegenereerd: true
 faq:
@@ -21,17 +21,19 @@ faq:
       De rekenaar bepaalt voor elke beschikbare capaciteit hoeveel kilowattuur u
       per cyclus werkelijk benut. Dat is de kleinste van drie grootheden: uw
       dagelijkse zonne-overschot, de bruikbare capaciteit van de batterij en uw
-      verbruik buiten de zonuren. De uitkomst verschilt per huishouden.
+      verbruik buiten de zonuren. Daarna corrigeert de rekenaar voor de winter,
+      waarin er nauwelijks overschot is. De uitkomst verschilt per huishouden.
   - vraag: 'Welke capaciteiten zijn beschikbaar in de rekenaar?'
     antwoord: >-
-      In onze rekenaar vergelijken wij 5, 7,5, 10, 12,5 en 15 kWh. Dat zijn de
-      gangbare groottes op de Nederlandse markt.
+      In onze rekenaar vergelijken wij 5, 7,5, 10, 12,5 en 15 kWh. Op de markt
+      zijn ook kleinere en grotere systemen te koop: volgens Milieu Centraal
+      slaat een kleine thuisaccu 2 kWh op en een grote ongeveer 20 kWh.
   - vraag: 'Wat is de bruikbare capaciteit van een thuisbatterij?'
     antwoord: >-
-      Een batterij mag doorgaans niet volledig worden ontladen. In onze
+      Niet altijd is de volledige nominale capaciteit bruikbaar. In onze
       berekening rekenen wij ermee dat 90 procent van de nominale capaciteit
-      daadwerkelijk bruikbaar is. De resterende 10 procent wordt aangehouden
-      om de levensduur te beschermen.
+      daadwerkelijk bruikbaar is. Wat voor uw systeem geldt, staat in de
+      specificaties van de fabrikant.
   - vraag: 'Heeft mijn energiecontract invloed op welke capaciteit ik nodig heb?'
     antwoord: >-
       Ja. Met een dynamisch contract kunt u de batterij ook inzetten voor
@@ -40,11 +42,26 @@ faq:
       uw verbruikspatroon.
 ---
 
+import {
+  AANDEEL_VERBRUIK_BUITEN_ZONUREN,
+  BATTERIJ_PRIJS_PER_KWH,
+  BATTERIJ_VASTE_KOSTEN,
+  BESCHIKBARE_CAPACITEITEN,
+  DEGRADATIE_PER_JAAR,
+  DOD_BRUIKBAAR,
+  LEVENSDUUR_JAAR,
+  MAX_CYCLI_PER_DAG,
+  SEIZOENSBENUTTING,
+  TERUGLEVERKOSTEN_JAAR,
+  getalNl,
+  pct,
+} from '../../config/constants';
+
 ## Waarom capaciteit kiezen niet simpel is
 
 Wie op zoek gaat naar informatie over thuisbatterijen, stuit al snel op een eenvoudige redenering: neem uw dagverbruik, vermenigvuldig dat met een factor, en u weet welke capaciteit u nodig heeft. Die aanpak is begrijpelijk, maar onvolledig. Hij houdt geen rekening met wat er aan het einde van de keten gebeurt: u moet de energie die in de batterij zit ook daadwerkelijk kunnen gebruiken.
 
-Op deze pagina leggen wij uit welke drie grenzen samen bepalen hoeveel u aan een thuisbatterij heeft. Die derde grens — het verbruik buiten de zonuren — wordt door de meeste vergelijkingssites niet apart benoemd. Toch is het precies die grens die vaak bepaalt of een grotere batterij loont.
+Op deze pagina leggen wij uit welke drie grenzen samen bepalen hoeveel u aan een thuisbatterij heeft. Die derde grens — het verbruik buiten de zonuren — is vaak bepalend voor de vraag of een grotere batterij loont.
 
 ## De drie grenzen die de benutting bepalen
 
@@ -54,12 +71,12 @@ Onze rekenmotor berekent voor elke capaciteit hoeveel kilowattuur u per laadcycl
 U kunt niet meer opslaan dan u overhoudt nadat uw directe verbruik overdag is afgetrokken van de zonne-opbrengst. Heeft u weinig panelen of een hoog dagsverbruik, dan is dit overschot beperkt — ongeacht hoe groot uw batterij is.
 
 **2. De bruikbare capaciteit van de batterij**
-Een batterij mag niet volledig worden ontladen. In onze berekening rekenen wij ermee dat 90 procent van de nominale capaciteit bruikbaar is. Dat is een rekenaanname: de toegestane ontladingsdiepte verschilt per fabrikant en model, dus controleer de technische specificaties van het systeem dat u overweegt. Een batterij van 10 kWh heeft daarmee in onze berekening een bruikbare capaciteit van 9 kWh.
+Niet altijd is de volledige nominale capaciteit bruikbaar. In onze berekening rekenen wij ermee dat {pct(DOD_BRUIKBAAR)} van de nominale capaciteit bruikbaar is. Dat is een rekenaanname: de toegestane ontladingsdiepte verschilt per fabrikant en model, dus controleer de technische specificaties van het systeem dat u overweegt. Een batterij van 10 kWh heeft daarmee in onze berekening een bruikbare capaciteit van 9 kWh.
 
 **3. Uw verbruik buiten de zonuren**
-Dit is de grens die het vaakst wordt vergeten. Een batterij die vol is geladen, kunt u alleen ontladen als u 's avonds en 's nachts ook genoeg verbruikt. In onze berekening rekenen wij ermee dat 60 procent van het jaarlijkse huishoudverbruik buiten de zonuren valt. Is dat aandeel in uw situatie lager — bijvoorbeeld omdat u veel 's nachts weg bent of overdag veel thuis werkt — dan zit u sneller aan deze grens.
+Deze grens weegt zwaar bij huishoudens met weinig avondverbruik. Een batterij die vol is geladen, kunt u alleen ontladen als u 's avonds en 's nachts ook genoeg verbruikt. In onze berekening rekenen wij ermee dat {pct(AANDEEL_VERBRUIK_BUITEN_ZONUREN)} van het jaarlijkse huishoudverbruik buiten de zonuren valt. Is dat aandeel in uw situatie lager — bijvoorbeeld omdat u veel 's nachts weg bent of overdag veel thuis werkt — dan zit u sneller aan deze grens.
 
-De benutting per cyclus is de kleinste van deze drie. Dat heeft een directe consequentie: een grotere batterij levert alleen meer op als u ook meer kwijt kunt aan de andere twee grenzen.
+De benutting per cyclus is de kleinste van deze drie. Twee correcties komen daar nog bij: de batterij kan nooit meer verschuiven dan het verbruik dat u zonder batterij nog uit het net haalt, en omdat er in de winter nauwelijks overschot is, rekenen wij over het hele jaar met {pct(SEIZOENSBENUTTING)} van wat de grenzen theoretisch toelaten. Dat heeft een directe consequentie: een grotere batterij levert alleen meer op als u ook meer kwijt kunt aan de andere twee grenzen.
 
 Meer achtergrond over hoe wij het rendement berekenen, leest u op de pagina over [het rendement van een thuisbatterij](/thuisbatterij-rendement/).
 
@@ -67,9 +84,9 @@ Meer achtergrond over hoe wij het rendement berekenen, leest u op de pagina over
 
 Stel dat uw dagelijkse zonne-overschot wordt begrensd door grens 1, of uw avondverbruik door grens 3. Dan benut u bij een batterij van 10 kWh precies evenveel kilowattuur per cyclus als bij een batterij van 15 kWh. Het verschil is dat u voor de grotere batterij wel meer betaalt.
 
-In onze berekening rekenen wij met een prijs van 550 euro per kilowattuur capaciteit, plus 1.200 euro aan vaste installatiekosten. Dat zijn rekenbedragen, geen marktprijzen: wat u werkelijk betaalt verschilt per installateur, merk en moment. Alle aannames staan op [onze uitgangspunten](/uitgangspunten/). Een extra 5 kWh capaciteit kost daarmee in onze berekening 2.750 euro meer. Als die extra capaciteit nooit wordt benut, levert die investering niets op.
+In onze berekening rekenen wij met een prijs van € {getalNl(BATTERIJ_PRIJS_PER_KWH)} per kilowattuur capaciteit, plus € {getalNl(BATTERIJ_VASTE_KOSTEN)} aan vaste kosten voor omvormer en installatie. Dat zijn rekenbedragen, geen marktprijzen: wat u werkelijk betaalt verschilt per installateur, merk en moment. Alle aannames staan op [onze uitgangspunten](/uitgangspunten/). Een extra 5 kWh capaciteit kost daarmee in onze berekening 2.750 euro meer. Als die extra capaciteit nooit wordt benut, levert die investering niets op.
 
-Dit is waarom wij geen vaste aanbeveling doen voor een bepaalde capaciteit. De rekenmotor vergelijkt alle beschikbare maten — 5, 7,5, 10, 12,5 en 15 kWh — op basis van uw specifieke situatie en laat zien welke het beste rendeert. Dat kan per huishouden sterk verschillen.
+Dit is waarom wij geen vaste aanbeveling doen voor een bepaalde capaciteit. De rekenmotor vergelijkt alle beschikbare maten — {BESCHIKBARE_CAPACITEITEN.slice(0, -1).map(getalNl).join(', ')} en {getalNl(BESCHIKBARE_CAPACITEITEN[BESCHIKBARE_CAPACITEITEN.length - 1])} kWh — op basis van uw specifieke situatie en laat zien welke het beste rendeert. Dat kan per huishouden sterk verschillen.
 
 ## Wat de rekenaar nodig heeft
 
@@ -81,7 +98,7 @@ Om een zinvolle vergelijking te maken, vraagt [de rekenaar](/) u naar:
 - Of u een elektrische auto of warmtepomp heeft
 - Uw type energiecontract
 
-Op basis daarvan berekent de rekenaar per capaciteit de verwachte terugverdientijd en het netto voordeel over de levensduur. U ziet ook waar de knelpunten zitten: welke van de drie grenzen uw benutting het meest beperkt.
+Op basis daarvan berekent de rekenaar per capaciteit de verwachte terugverdientijd en het netto voordeel over de levensduur. In de volledige berekening ziet u ook de tussenwaarden, zoals uw teruglevering en het extra zelfverbruik door de batterij.
 
 ## De invloed van het einde van de salderingsregeling
 
@@ -89,7 +106,7 @@ Per 1 januari 2027 stopt de salderingsregeling. Terug geleverde stroom wordt dan
 
 Meer over wat er verandert leest u op de pagina [saldering stopt per 1 januari 2027](/saldering-stopt-2027/).
 
-Daarnaast brengen sommige energieleveranciers terugleverkosten in rekening. In onze berekening rekenen wij met 150 euro per jaar aan terugleverkosten. Of en hoeveel u betaalt, hangt af van uw energieleverancier. Lees meer op de pagina over [terugleverkosten](/terugleverkosten/).
+Daarnaast brengen sommige energieleveranciers terugleverkosten in rekening. Wij tonen een indicatief bedrag van € {getalNl(TERUGLEVERKOSTEN_JAAR)} per jaar als deel van uw verlies na het einde van de saldering. In de besparing van de batterij rekenen wij vermeden terugleverkosten niet mee; op dit punt valt de uitkomst dus eerder te laag dan te hoog uit. Of en hoeveel u betaalt, hangt af van uw energieleverancier. Lees meer op de pagina over [terugleverkosten](/terugleverkosten/).
 
 ## Voor wie is een thuisbatterij niet geschikt
 
@@ -97,8 +114,8 @@ Een thuisbatterij is geen vanzelfsprekend goede investering. In de volgende situ
 
 - U heeft weinig of geen zonnepanelen. Zonder zonne-overschot is er niets op te slaan. Een batterij zonder panelen kan wel worden ingezet voor prijsarbitrage, maar dat is een andere toepassing met een ander risicoprofiel. Zie ook de pagina over [een thuisbatterij zonder zonnepanelen](/thuisbatterij-zonder-zonnepanelen/).
 - Uw jaarverbruik is laag. Een klein huishouden met weinig verbruik buiten de zonuren stuit snel aan grens 3, waardoor zelfs de kleinste batterij niet volledig wordt benut.
-- U overweegt een grotere batterij puur als buffer voor meerdere dagen. Onze rekenmotor modelleert één laadcyclus per dag. Meerdaagse opslag is een ander scenario dat wij op dit moment niet doorrekenen.
-- De terugverdientijd in de rekenaar is langer dan de verwachte levensduur. In onze berekening rekenen wij met een levensduur van 15 jaar en een jaarlijkse [capaciteitsdegradatie](/thuisbatterij-levensduur-en-degradatie/) van 2 procent; ook dat zijn aannames, die per merk en gebruikspatroon verschillen. Komt de terugverdientijd daar bovenuit, dan is de investering in onze berekening verliesgevend.
+- U overweegt een grotere batterij puur als buffer voor meerdere dagen. Onze rekenmotor modelleert voor zonne-opslag één cyclus per dag; bij een dynamisch contract komt daar een handelscyclus bij, samen maximaal {getalNl(MAX_CYCLI_PER_DAG)} volledige cycli per etmaal. Meerdaagse opslag is een ander scenario dat wij op dit moment niet doorrekenen.
+- De terugverdientijd in de rekenaar is langer dan de verwachte levensduur. In onze berekening rekenen wij met een levensduur van {LEVENSDUUR_JAAR} jaar en een jaarlijkse [capaciteitsdegradatie](/thuisbatterij-levensduur-en-degradatie/) van {pct(DEGRADATIE_PER_JAAR)}; ook dat zijn aannames, die per merk en gebruikspatroon verschillen. Komt de terugverdientijd daar bovenuit, dan is de investering in onze berekening verliesgevend.
 
 ## Conclusie
 
@@ -112,5 +129,6 @@ Gebruik [de rekenaar](/) om uw situatie volledig door te rekenen. U ziet dan per
 - Rendement van een thuisbatterij: [/thuisbatterij-rendement/](/thuisbatterij-rendement/)
 - Salderingsregeling: [/saldering-stopt-2027/](/saldering-stopt-2027/)
 - Terugleverkosten: [/terugleverkosten/](/terugleverkosten/)
+- Milieu Centraal, "Thuisbatterij: zonne-energie opslaan" — over de capaciteit van thuisaccu's (van 2 tot ongeveer 20 kWh): [milieucentraal.nl](https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/)
 
-Deze pagina is voor het laatst gecontroleerd op 8 oktober 2026.
+Deze pagina is voor het laatst gecontroleerd op 2 december 2026.

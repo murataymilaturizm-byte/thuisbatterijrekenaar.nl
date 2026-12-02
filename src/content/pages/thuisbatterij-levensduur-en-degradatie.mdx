@@ -6,7 +6,7 @@ gepubliceerd: '2026-10-19'
 cluster: 'basis'
 zoekintentie: 'Hoe lang gaat een thuisbatterij mee en wat betekent capaciteitsverlies voor mijn opbrengst?'
 published: true
-gecontroleerd: '2026-10-20'
+gecontroleerd: '2026-12-02'
 gegenereerd: '2026-10-19'
 aiGegenereerd: true
 faq:
@@ -34,13 +34,15 @@ Voor de vraag of een thuisbatterij financieel uitkomt, is degradatie relevant om
 
 In onze berekening rekenen wij met een capaciteitsverlies van 2 procent per jaar. Dat is een rekenaanname; de werkelijke afname verschilt per merk, per aantal cycli per dag en per gebruikspatroon. Op [onze uitgangspuntenpagina](/uitgangspunten/) leest u welke waarden wij verder hanteren.
 
+Hoe verhoudt die aanname zich tot de praktijk? Onderzoekers van RWTH Aachen volgden 21 thuisaccu's in Duitse woningen tot acht jaar lang. Zij maten gemiddeld een verlies van twee à drie procentpunt bruikbare capaciteit per jaar. Onze aanname ligt dus aan de gunstige kant van wat in de praktijk is gemeten. Het ging daarbij wel om systemen van een eerdere generatie; of nieuwere batterijen langzamer slijten, laat die studie niet zien.
+
 Het verlies loopt samengesteld: elk jaar gaat er 2 procent af van wat er het jaar ervoor nog over was, niet van de oorspronkelijke capaciteit. De capaciteitsfactor geldt vanaf het begin van elk jaar, dus in jaar één rekent de motor met de volle capaciteit. Zo ziet dat eruit in onze cashflow:
 
 - In jaar vijf rekenen wij met 92 procent van de begincapaciteit.
 - In jaar tien met 83 procent.
 - In jaar vijftien met 75 procent.
 
-Wie het verlies lineair uitrekent — vijftien keer 2 procent eraf — komt op 70 procent uit en laat de batterij er dus slechter uitzien dan onze motor doet. Het verschil is klein per jaar en merkbaar over de hele periode. De exacte reeks per jaar staat in de cashflow onder de uitkomst van [de rekenaar](/).
+Wie het verlies lineair uitrekent — veertien keer 2 procent eraf tot het begin van jaar vijftien — komt op 72 procent uit en laat de batterij er dus slechter uitzien dan onze motor doet. Het verschil is klein per jaar en merkbaar over de hele periode. De exacte reeks per jaar staat in de cashflow onder de uitkomst van [de rekenaar](/).
 
 Dat klinkt misschien bescheiden, maar het heeft een merkbaar effect op de jaarlijkse opbrengst. Wie in jaar één een bepaalde besparing haalt, haalt in jaar vijftien — bij gelijke energieprijzen — minder, omdat de batterij minder kan opslaan en leveren.
 
@@ -71,7 +73,7 @@ Daarom hoort hier één kanttekening over onze methode. Wij passen de degradatie
 - Was de capaciteit de bindende grens, dan komt onze methode op hetzelfde uit: capaciteit en opbrengst dalen dan in hetzelfde tempo.
 - Was het overschot of het verbruik de grens, dan rekenen wij de opbrengst in de latere jaren eerder te laag dan te hoog. Degradatie van capaciteit die toch al niet knelde, zou in werkelijkheid minder effect hebben.
 
-Onze uitkomst is in dat tweede geval dus voorzichtig. Dat is een bewuste keuze: liever een terugverdientijd die in de praktijk iets korter blijkt dan een die te mooi was. Welke grens in úw situatie knelt, ziet u aan de tussenwaarden onder de uitkomst van [de rekenaar](/).
+Op dit ene punt is onze uitkomst in dat tweede geval dus voorzichtig. Dat is een bewuste keuze: liever een terugverdientijd die in de praktijk iets korter blijkt dan een die te mooi was. De degradatie-aanname zelf ligt juist aan de gunstige kant; zie hierboven bij hoe wij degradatie modelleren. Welke grens in úw situatie knelt, kunt u afleiden uit de tussenwaarden in de volledige berekening onder de uitkomst van [de rekenaar](/), zoals uw teruglevering en het extra zelfverbruik.
 
 ## Bruikbare capaciteit is niet hetzelfde als nominale capaciteit
 
@@ -102,7 +104,7 @@ Situaties waarin de kans op een positief resultaat kleiner is:
 - **Klein zonne-overschot.** Wie weinig stroom teruglevert aan het net, heeft weinig om op te slaan. De batterij blijft dan grotendeels onbenut.
 - **Al hoog zelfverbruik zonder batterij.** Wie overdag thuis is en al veel zelfgebruik heeft, haalt minder extra voordeel uit opslag.
 - **Kort verwacht verblijf in de woning.** Een terugverdientijd die tegen de rekenperiode aan loopt, is lang als u de woning eerder wilt verkopen. Of en hoe een batterij de woningwaarde beïnvloedt, is onzeker.
-- **Vast energiecontract.** Bij een vast contract is prijsarbitrage niet mogelijk. Op de pagina [Thuisbatterij met een vast energiecontract](/thuisbatterij-bij-vast-contract/) staat waarom dat de rekening verslechtert.
+- **Vast energiecontract.** Bij een vast contract rekenen wij geen prijsarbitrage: er zijn geen wisselende uurprijzen om op in te spelen. Op de pagina [Thuisbatterij met een vast energiecontract](/thuisbatterij-bij-vast-contract/) staat waarom dat de rekening verslechtert.
 
 De rekenaar geeft voor uw specifieke situatie een uitkomst. Als die negatief is, zeggen wij dat ook.
 
@@ -114,8 +116,9 @@ Vraag daarnaast bij elk aanbod de garantievoorwaarden en de specificaties op. Da
 
 ### Bronnen
 
+- Figgener e.a., "Multi-year field measurements of home storage systems and their use in capacity estimation", Nature Energy 9 (2024), RWTH Aachen. Veldmetingen aan 21 thuisaccu's over maximaal acht jaar; gemiddeld twee à drie procentpunt capaciteitsverlies per jaar: [ideas.repec.org](https://ideas.repec.org/a/nat/natene/v9y2024i11d10.1038_s41560-024-01620-9.html)
 - CE Delft, "Impact van ToU-nettarief op thuisbatterijen, elektrische auto's en netcongestie", oktober 2024, in opdracht van Alliander. Rekent de businesscase van een thuisbatterij door over een technische levensduur van vijftien jaar en benoemt capaciteitsverlies daarbij niet: [netbeheernederland.nl](https://www.netbeheernederland.nl/sites/default/files/2024-11/ce_delft_230501_impact_van_tou-nettarief_op_thuisbatterijen_elektrische_autos_en_netcongestie_def.pdf)
 
 Onze eigen rekenaannames — degradatie per jaar, bruikbare diepte, round-trip rendement en rekenperiode — staan op [onze uitgangspuntenpagina](/uitgangspunten/). Dat is onze methode, geen bron.
 
-Deze pagina is voor het laatst gecontroleerd op 20 oktober 2026.
+Deze pagina is voor het laatst gecontroleerd op 2 december 2026.

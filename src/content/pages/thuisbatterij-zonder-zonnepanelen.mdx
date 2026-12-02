@@ -5,14 +5,14 @@ h1: 'Thuisbatterij zonder zonnepanelen: handelen op uurprijzen'
 zoekintentie: 'Kan een batterij verdienen aan uurprijzen als ik geen eigen opwek heb?'
 gepubliceerd: '2026-08-14'
 cluster: 'segment'
-gecontroleerd: '2026-08-14'
+gecontroleerd: '2026-12-02'
 kortAntwoord: >-
       Zonder zonnepanelen verdient een thuisbatterij uitsluitend aan het
       prijsverschil tussen goedkope en dure uren. Dat vraagt een dynamisch
       energiecontract en een systeem dat automatisch op de uurprijzen
-      stuurt. Wij rekenen daarbij met de werkelijke piek-dalspread van de
-      afgelopen 90 dagen, en houden rekening met de energiebelasting over
-      stroom die u uit het net laadt.
+      stuurt. Wij laten de werkelijke piek-dalspread van de afgelopen 90
+      dagen zien. Let op de energiebelasting: over stroom die u uit het net
+      laadt en later weer teruglevert, krijgt u die belasting niet terug.
 faq:
   - vraag: 'Heeft een thuisbatterij zin zonder zonnepanelen?'
     antwoord: >-
@@ -46,7 +46,13 @@ faq:
 ---
 
 import prijsData from '../../data/prices.json';
-import { BENUTBAARHEID_DYNAMISCH, euro, pct } from '../../config/constants';
+import {
+  BENUTBAARHEID_DYNAMISCH,
+  DEGRADATIE_PER_JAAR,
+  ROUND_TRIP_RENDEMENT,
+  euro,
+  pct,
+} from '../../config/constants';
 
 Heeft u wél zonnepanelen? Lees dan
 [het rendement van een thuisbatterij](/thuisbatterij-rendement/) — deze
@@ -82,18 +88,21 @@ een negatieve prijs. Actuele cijfers ziet u op
 De theoretische spread haalt u nooit volledig binnen. Drie remmen:
 
 - **Round-trip verlies.** Bij laden en ontladen gaat energie verloren; wij
-  rekenen met een indicatief rendement van 90%.
+  rekenen met een indicatief rendement van {pct(ROUND_TRIP_RENDEMENT)}.
 - **Benutbaarheid.** Niet elke dag is de volle spread beschikbaar op de
   momenten dat uw batterij kan laden en ontladen; wij rekenen daarom met
-  een benuttingsfactor van {pct(BENUTBAARHEID_DYNAMISCH)} — bewust conservatief.
+  een benuttingsfactor van {pct(BENUTBAARHEID_DYNAMISCH)}, afgestemd op
+  externe rekenvoorbeelden.
 - **Belastingen.** Over stroom die u uit het net laadt, betaalt u
   energiebelasting die u niet terugkrijgt. Dit is het
   [dubbele-energiebelastingprobleem](/dubbele-energiebelasting-thuisbatterij/),
   en het weegt zwaarder naarmate u meer met het net heen en weer handelt.
+  Onze berekening rekent deze belasting niet apart mee.
 
-Onze [rekenaar](/) gebruikt precies deze formule met de werkelijke spread
-van de afgelopen 90 dagen — kies bij het invullen "dynamisch contract" om
-het arbitrage-effect mee te rekenen.
+Onze [rekenaar](/) gaat uit van een huishouden mét zonnepanelen; de
+situatie zonder panelen kunt u er nog niet mee doorrekenen. Voor het
+handelsdeel gebruikt de rekenaar wel dezelfde rekenregels als hierboven,
+met de werkelijke spread van de afgelopen 90 dagen.
 
 ## Voor wie is dit model interessant?
 
@@ -121,10 +130,10 @@ veranderen:
 - **Regels en belastingen bewegen** — van de energiebelasting op geladen
   stroom tot de [btw-behandeling](/btw-thuisbatterij/) van batterijen.
 - **Techniek veroudert**: degradatie vreet capaciteit, en onze berekening
-  neemt dat mee met 2% per jaar.
+  neemt dat mee met {pct(DEGRADATIE_PER_JAAR)} per jaar.
 
-Daarom rekenen wij conservatief: werkelijke marktdata, verliezen en
-degradatie inbegrepen, en zonder aangenomen prijsstijgingen. Komt daar in
-uw situatie geen rendabele uitkomst uit, dan ziet u dat gewoon in het
-resultaat. [Probeer het zelf in de rekenaar](/) — kies "dynamisch
-contract" bij stap 4.
+Daarom rekenen wij met werkelijke marktdata, verliezen en degradatie, en
+zonder aangenomen prijsstijgingen. Heeft u wél zonnepanelen, dan kunt u
+uw situatie [doorrekenen in de rekenaar](/) — kies "dynamisch contract"
+bij stap 4. Komt daar geen rendabele uitkomst uit, dan ziet u dat gewoon in
+het resultaat.

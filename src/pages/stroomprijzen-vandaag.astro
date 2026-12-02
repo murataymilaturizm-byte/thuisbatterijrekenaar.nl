@@ -45,12 +45,12 @@ const faq: FaqItem[] = [
   {
     vraag: 'Waar komen deze stroomprijzen vandaan?',
     antwoord:
-      'De prijzen zijn de Nederlandse day-ahead uurprijzen (EPEX-markt), opgehaald via de publieke EnergyZero-API, inclusief btw maar exclusief energiebelasting en de inkoopvergoeding van uw leverancier. De pagina wordt dagelijks automatisch bijgewerkt.',
+      'De prijzen zijn de Nederlandse day-aheadprijzen (EPEX-markt), als uurwaarden opgehaald via de publieke EnergyZero-API, inclusief btw maar exclusief energiebelasting en de inkoopvergoeding van uw leverancier. Sinds oktober 2025 komt de day-aheadprijs per kwartier tot stand; binnen een uur kan de prijs dus nog variëren. De pagina wordt dagelijks automatisch bijgewerkt.',
   },
   {
     vraag: 'Waarom wijkt mijn tarief af van deze prijzen?',
     antwoord:
-      'Bij een dynamisch contract betaalt u deze marktprijs plus energiebelasting en een kleine inkoopvergoeding per kWh. Bij een vast contract betaalt u een vast tarief en ziet u deze schommelingen niet terug.',
+      'Bij een dynamisch contract betaalt u per kWh deze marktprijs plus energiebelasting en de inkoopvergoeding van uw leverancier, met btw. Daarnaast betaalt u vaste leverings- en netbeheerkosten. Bij een vast contract betaalt u een vast tarief en ziet u deze schommelingen niet terug.',
   },
   {
     vraag: 'Wat is de piek-dalspread en waarom is die belangrijk?',
@@ -60,7 +60,7 @@ const faq: FaqItem[] = [
   {
     vraag: 'Wat betekent een negatieve stroomprijs?',
     antwoord:
-      'Bij veel zon en wind en weinig vraag kan de marktprijs onder nul zakken: u krijgt dan geld toe voor verbruik op die uren (exclusief belastingen). Voor batterijbezitters zijn dit de ideale laaduren.',
+      'Bij veel zon en wind en weinig vraag kan de marktprijs onder nul zakken. Of u dan per saldo geld toe krijgt, hangt af van de energiebelasting en de inkoopvergoeding die u daarbovenop betaalt; vaak betaalt u op die uren alleen minder. Voor batterijbezitters zijn dit de ideale laaduren.',
   },
 ];
 
@@ -234,7 +234,8 @@ const prijsKleur = (prijs: number) =>
       piek-dalspread interessant: dat is de ruimte waarbinnen een batterij
       kan verdienen door goedkoop te laden en duur te ontladen. Onze{' '}
       <a href="/" class="underline">rekenaar</a> gebruikt exact deze
-      90-dagenspread — geen aannames, maar werkelijke marktdata. Deze pagina
+      90-dagenspread als uitgangspunt: werkelijke marktdata, gecombineerd
+      met de aannames op onze uitgangspuntenpagina. Deze pagina
       toont alleen de cijfers; of een dynamisch contract bij uw situatie past,
       leest u op{' '}
       <a href="/dynamisch-energiecontract-met-zonnepanelen/" class="underline"

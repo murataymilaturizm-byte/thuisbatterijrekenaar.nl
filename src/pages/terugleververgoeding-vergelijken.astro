@@ -1,6 +1,5 @@
 ---
 import {
-  LAATST_BIJGEWERKT,
   LEVERANCIER_DATA_MAX_LEEFTIJD_DAGEN,
   TERUGLEVERVERGOEDING_AANDEEL,
   TERUGLEVERVERGOEDING_KWH,
@@ -47,6 +46,10 @@ const h1 = heeftTabel
   : 'Terugleververgoeding vergelijken: waar let u op?';
 const prijsData: PrijsData = prijsDataJson;
 
+// Datum van de laatste inhoudelijke controle van déze pagina (feitencheck).
+// Bewust los van LAATST_BIJGEWERKT: die volgt de rekenaannames, niet de tekst.
+const PAGINA_GECONTROLEERD = '2026-12-02';
+
 // Bayatlıksignaal wordt op BUILD-tijd berekend; de site wordt dagelijks
 // opnieuw gebouwd (Vercel cron), dus dit blijft actueel zonder client-JS.
 const nu = Date.now();
@@ -71,7 +74,7 @@ const faqAlles: (FaqItem & { alleenMetTabel?: boolean })[] = [
   {
     vraag: 'Wat is een terugleververgoeding?',
     antwoord:
-      'Het bedrag per kWh dat uw energieleverancier betaalt voor zonnestroom die u aan het net teruglevert bovenop wat u mag salderen — en na het einde van de saldering in 2027: voor álle teruggeleverde stroom.',
+      'Het bedrag per kWh dat uw energieleverancier betaalt voor zonnestroom die u aan het net teruglevert. Tot en met 2026 gold dat voor wat u niet kon salderen; vanaf 1 januari 2027, na het einde van de saldering, geldt het voor álle teruggeleverde stroom.',
   },
   {
     vraag: 'Welke leverancier heeft de hoogste terugleververgoeding?',
@@ -107,7 +110,7 @@ const jsonLd = [
     beschrijving: description,
     url: new URL('/terugleververgoeding-vergelijken/', Astro.site).toString(),
     gepubliceerd: '2026-08-14',
-    gewijzigd: LAATST_BIJGEWERKT,
+    gewijzigd: PAGINA_GECONTROLEERD,
   }),
   faqPageSchema(faq),
   breadcrumbSchema([
@@ -123,11 +126,11 @@ const jsonLd = [
   <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
     {h1}
   </h1>
-  <p class="mb-6 text-sm text-slate-500">Laatst bijgewerkt: {datumNl(LAATST_BIJGEWERKT)}</p>
+  <p class="mb-6 text-sm text-slate-500">Laatst gecontroleerd: {datumNl(PAGINA_GECONTROLEERD)}</p>
 
   <p class="mb-6 leading-relaxed text-slate-700">
-    Zodra de <a href="/saldering-stopt-2027/" class="underline">saldering stopt</a>,
-    wordt de terugleververgoeding de belangrijkste knop in uw
+    Sinds het <a href="/saldering-stopt-2027/" class="underline">einde van de saldering</a> per
+    1 januari 2027 is de terugleververgoeding de belangrijkste knop in uw
     energiecontract als zonnepaneelbezitter. Tegelijk rekenen veel
     leveranciers <a
       href="/terugleverkosten/"
@@ -280,7 +283,13 @@ const jsonLd = [
         contractperiode?
       </li>
       <li>
-        Wat gebeurt er in uw contract <strong>per 1 januari 2027</strong>?
+        Wat staat er in uw contract over de periode <strong>vanaf 1 januari
+        2027</strong>, nu er niet meer gesaldeerd wordt?
+      </li>
+      <li>
+        Legt de leverancier uit <strong>hoe de terugleverkosten worden
+        berekend</strong>? Vanaf 1 januari 2027 is dat verplicht, en op de
+        factuur moet staan wat ze per teruggeleverde kWh bedroegen.
       </li>
     </ol>
     <p>
@@ -298,8 +307,8 @@ const jsonLd = [
       Wat de markt op dit moment doet
     </h2>
     <p>
-      Op basis van onze marktdata van {prijsDatum} (bron:
-      <a href="/stroomprijzen-vandaag/" class="underline">stroomprijzen vandaag</a>):
+      Op basis van onze marktdata van {prijsDatum}
+      (bron: <a href="/stroomprijzen-vandaag/" class="underline">stroomprijzen vandaag</a>):
     </p>
     <ul class="list-disc space-y-1 pl-5">
       <li>
@@ -318,8 +327,10 @@ const jsonLd = [
     <p>
       Die negatieve uren vallen vrijwel altijd midden op de dag — precies
       wanneer zonnepanelen het meest produceren. Bij contracten met een
-      marktgekoppelde vergoeding is teruglevering op die uren niet alleen
-      waardeloos, maar kan die zelfs geld kosten. Dat maakt het verschuiven
+      marktgekoppelde vergoeding kan de vergoeding op die uren zelfs
+      negatief zijn. Voor een kleinverbruikaansluiting mag de gemiddelde
+      vergoeding over een hele maand volgens de wet niet negatief zijn, maar
+      daar gaan de terugleverkosten nog vanaf. Dat maakt het verschuiven
       van verbruik en het opslaan van middagoverschot steeds waardevoller —
       <a href="/" class="underline">reken uit wat dat voor u betekent</a>.
     </p>
@@ -345,7 +356,7 @@ const jsonLd = [
 
   <aside class="mt-10 rounded-xl bg-emerald-50 p-6 text-center">
     <p class="mb-3 text-lg font-semibold text-emerald-900">
-      Hoeveel teruglevering heeft u eigenlijk — en wat kost die u vanaf 2027?
+      Hoeveel teruglevering heeft u eigenlijk — en wat kost die u zonder saldering?
     </p>
     <a
       href="/"

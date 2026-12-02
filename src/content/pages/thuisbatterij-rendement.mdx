@@ -5,7 +5,7 @@ h1: 'Het rendement van een thuisbatterij: zo rekent u het eerlijk uit'
 zoekintentie: 'Is een thuisbatterij in mijn situatie financieel rendabel, en waar hangt dat van af?'
 gepubliceerd: '2026-08-14'
 cluster: 'basis'
-gecontroleerd: '2026-10-08'
+gecontroleerd: '2026-12-02'
 kortAntwoord: >-
       Een thuisbatterij verdient zich terug via het verschil tussen wat u
       niet hoeft te kopen en wat u misloopt aan terugleververgoeding.
@@ -45,12 +45,16 @@ faq:
       uurprijzen en ontladen bij hoge. Onze rekenaar rekent dit mee
       wanneer u bij stap 4 "dynamisch contract" kiest — op basis van de
       werkelijke piek-dalspread van de afgelopen 90 dagen, met begrensde
-      dagelijkse cycli en een conservatieve benuttingsfactor.
+      dagelijkse cycli en een benuttingsfactor die wij hebben afgestemd op
+      externe rekenvoorbeelden.
 ---
 
 import {
   BATTERIJ_PRIJS_PER_KWH,
   BATTERIJ_VASTE_KOSTEN,
+  DEGRADATIE_PER_JAAR,
+  LEVENSDUUR_JAAR,
+  SEIZOENSBENUTTING,
   ZELFVERBRUIK_BASIS,
   pct,
 } from '../../config/constants';
@@ -89,11 +93,17 @@ de kleinste van de drie is bepalend:
 3. **Hoeveel u buiten zonuren verbruikt** — een batterij die u niet
    leegmaakt, levert niets op.
 
-Die derde grens wordt vaak vergeten. Verbruikt u 's avonds en 's nachts
+Die derde grens weegt zwaar. Verbruikt u 's avonds en 's nachts
 weinig, dan levert een grotere batterij u niets extra's op — u betaalt
 wel voor de extra capaciteit. Welke maat in uw situatie het verst
 komt, leest u op [welke capaciteit past bij mijn
 huishouden](/welke-capaciteit-thuisbatterij/).
+
+Twee correcties komen daar nog bij. De batterij kan nooit meer verschuiven
+dan het verbruik dat u zonder batterij nog uit het net haalt. En in de
+winter is er nauwelijks overschot om op te slaan; daarom rekenen wij over
+het hele jaar met {pct(SEIZOENSBENUTTING)} van wat de drie grenzen
+theoretisch toelaten.
 
 Daarnaast geldt een grens aan het aantal laad- en ontlaadcycli per dag.
 Bij een dynamisch contract kan de batterij naast zonne-opslag ook
@@ -107,7 +117,8 @@ is niet automatisch beter. Alle aannames achter deze grenzen vindt u op
 
 Daarnaast drukt een batterij uw teruglevering, wat kan schelen in
 [terugleverkosten](/terugleverkosten/) bij leveranciers die met staffels
-werken.
+werken. Dat voordeel zit niet in de uitkomst van onze rekenaar; op dit punt
+valt die dus eerder te laag dan te hoog uit.
 
 ## Welke kosten staan daartegenover?
 
@@ -121,14 +132,21 @@ Voor een eerlijke rekensom telt u alle kosten mee:
   energie verloren. Moderne systemen zijn efficiënt, maar 100% wordt het
   nooit.
 - **Levensduur.** Batterijen slijten met het aantal laadcycli. Fabrikanten
-  geven doorgaans garanties van vele jaren; reken er niettemin op dat de
-  capaciteit langzaam afneemt. Hoe dat werkt en hoe wij ermee rekenen, leest
+  geven garantie voor een aantal jaren, maar die is vaak ook begrensd door
+  een maximum aantal cycli of een maximale energiedoorvoer en door een
+  minimale restcapaciteit. Reken er hoe dan ook op dat de capaciteit
+  langzaam afneemt. Hoe dat werkt en hoe wij ermee rekenen, leest
   u op [levensduur en degradatie](/thuisbatterij-levensduur-en-degradatie/).
 
 ## De terugverdientijd eerlijk berekenen
 
-De terugverdientijd is simpelweg de investering gedeeld door de jaarlijkse
-besparing. Het venijn zit in de aannames achter die besparing. Let bij elke
+De eenvoudigste schatting van de terugverdientijd is de investering
+gedeeld door de jaarlijkse besparing. Onze rekenaar rekent nauwkeuriger:
+hij telt de besparing jaar voor jaar op over {LEVENSDUUR_JAAR} jaar, met
+{pct(DEGRADATIE_PER_JAAR)} capaciteitsverlies per jaar, en de
+terugverdientijd is het eerste jaar waarin die opgetelde besparing de
+investering haalt. Het venijn zit daarnaast in de aannames achter de
+besparing. Let bij elke
 berekening — ook die van verkopers — op deze punten:
 
 - **Wordt er gerekend met realistische zelfverbruikscijfers?** Niet elke

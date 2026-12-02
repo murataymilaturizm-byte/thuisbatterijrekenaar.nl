@@ -14,7 +14,7 @@ kortAntwoord: >-
       over het contract zelf, begin dan bij de vergelijking van vast en
       dynamisch.
 published: true
-gecontroleerd: '2026-10-08'
+gecontroleerd: '2026-12-02'
 gegenereerd: '2026-09-14'
 aiGegenereerd: true
 faq:
@@ -36,7 +36,7 @@ faq:
     antwoord: >-
       In onze berekening maakt de capaciteit geen doorslaggevend verschil bij een vast contract.
       De rekenmotor doorloopt alle beschikbare groottes, maar het fundamentele probleem — geen
-      prijsverschil tussen dag en nacht — lost een grotere of kleinere batterij niet op. Wilt u
+      wisselende uurprijzen om op in te spelen — lost een grotere of kleinere batterij niet op. Wilt u
       de uitkomst voor uw eigen situatie zien, gebruik dan de rekenaar op de homepage.
   - vraag: 'Wat kan ik wél doen als ik een vast contract heb maar toch minder wil betalen?'
     antwoord: >-
@@ -45,6 +45,18 @@ faq:
       situatie loont, hangt af van uw verbruikspatroon en de actuele tarieven. De rekenaar
       laat de uitkomst per situatie zien.
 ---
+
+import {
+  BATTERIJ_PRIJS_PER_KWH,
+  BATTERIJ_VASTE_KOSTEN,
+  BENUTBAARHEID_DYNAMISCH,
+  DOD_BRUIKBAAR,
+  LEVERINGSTARIEF_KWH,
+  ROUND_TRIP_RENDEMENT,
+  euro,
+  getalNl,
+  pct,
+} from '../../config/constants';
 
 ## Wat een vast energiecontract betekent voor uw berekening
 
@@ -59,19 +71,19 @@ Bij een vast contract valt de tweede opbrengstbron volledig weg. U betaalt immer
 
 ## De eerste opbrengstbron: hoeveel levert die op?
 
-Blijft over: het benutten van zonne-overschot. In onze berekening rekenen wij met een leveringstarief van 0,28 euro per kilowattuur, inclusief belastingen. Voor de terugleververgoeding rekenen wij met het wettelijke minimum: 50 procent van het kale tarief, dus zonder energiebelasting en btw. Dat komt in onze berekening neer op 0,07 euro per kilowattuur die u teruglevert.
+Blijft over: het benutten van zonne-overschot. In onze berekening rekenen wij met een leveringstarief van {euro(LEVERINGSTARIEF_KWH)} per kilowattuur, inclusief belastingen. Voor de terugleververgoeding rekenen wij met het wettelijke minimum: 50 procent van het kale tarief, dus zonder energiebelasting en btw. Dat komt in onze berekening neer op 0,07 euro per kilowattuur die u teruglevert.
 
-Het verschil dat u bespaart door zonne-overschot zelf op te slaan in plaats van terug te leveren, is dus maximaal 0,21 euro per kilowattuur. Dat is ook het plafond van wat een batterij u bij een vast contract kan opleveren.
+Het verschil dat u bespaart door zonne-overschot zelf op te slaan in plaats van terug te leveren, is dus maximaal 0,21 euro per kilowattuur. Bij laden en ontladen gaat daarnaast {pct(1 - ROUND_TRIP_RENDEMENT)} van de energie verloren; per verschoven kilowattuur rekenen wij daarom met een besparing van 0,19 euro. Dat is ook het plafond van wat een batterij u bij een vast contract kan opleveren.
 
-Daar komen de investeringskosten tegenover te staan. In onze berekening rekenen wij met 550 euro per kilowattuur capaciteit, plus 1.200 euro aan vaste installatiekosten. Een batterij van 5 kWh kost in onze berekening dan 3.950 euro; een grotere batterij kost navenant meer. Dat zijn rekenbedragen: de werkelijke prijs wijkt per merk en installateur af, soms aanzienlijk. Vraag daarom altijd meerdere offertes op.
+Daar komen de investeringskosten tegenover te staan. In onze berekening rekenen wij met € {getalNl(BATTERIJ_PRIJS_PER_KWH)} per kilowattuur capaciteit, plus € {getalNl(BATTERIJ_VASTE_KOSTEN)} aan vaste kosten voor omvormer en installatie. Een batterij van 5 kWh kost in onze berekening dan 3.950 euro; een grotere batterij kost navenant meer. Dat zijn rekenbedragen: de werkelijke prijs wijkt per merk en installateur af, soms aanzienlijk. Vraag daarom altijd meerdere offertes op.
 
-De benutbare capaciteit is in onze berekening 90 procent van de nominale capaciteit, en de hoeveelheid stroom die u elk jaar daadwerkelijk via de batterij kunt laten lopen, wordt begrensd door drie factoren: het dagelijkse zonne-overschot, de benutbare batterijcapaciteit, en het verbruik buiten de zonuren. De kleinste van die drie bepaalt de werkelijke benutting. Hoe die berekening in detail werkt, leest u op [de pagina over thuisbatterijrendement](/thuisbatterij-rendement/).
+De benutbare capaciteit is in onze berekening {pct(DOD_BRUIKBAAR)} van de nominale capaciteit, en de hoeveelheid stroom die u elk jaar daadwerkelijk via de batterij kunt laten lopen, wordt begrensd door drie factoren: het dagelijkse zonne-overschot, de benutbare batterijcapaciteit, en het verbruik buiten de zonuren. De kleinste van die drie bepaalt de werkelijke benutting. Hoe die berekening in detail werkt, leest u op [de pagina over thuisbatterijrendement](/thuisbatterij-rendement/).
 
 Met uitsluitend die eerste opbrengstbron — en geen arbitrage — komt de rekenmotor in de meeste huishoudsituaties bij geen enkele van de doorgerekende capaciteiten binnen de levensduur van 15 jaar uit de kosten. Wilt u weten of dat ook voor uw situatie geldt, reken het dan na met de rekenaar — die rekent met uw eigen verbruik en panelenvermogen.
 
-## Waarom verkopende partijen dit niet schrijven
+## Waarom u dit niet in elke folder leest
 
-Vrijwel alle informatie over thuisbatterijen is geschreven door partijen die er belang bij hebben dat u er een koopt. Het antwoord op de vraag "Is een thuisbatterij zinvol bij een vast contract?" is voor die partijen ongemakkelijk, omdat het antwoord in de meeste gevallen nee is.
+Veel informatie over thuisbatterijen komt van partijen die ze verkopen. Voor hen is het antwoord op de vraag "Is een thuisbatterij zinvol bij een vast contract?" ongemakkelijk. Milieu Centraal is voorzichtiger en schrijft: "een thuisbatterij is zo duur dat je hem op dit moment hoogstwaarschijnlijk niet terugverdient".
 
 Wij verkopen geen batterijen, en onze rekenmethode is leverancieronafhankelijk: geen enkele samenwerking verandert de uitkomst. Onze rekentool geeft u de uitkomst voor uw eigen situatie, ook als die uitkomst is dat de investering niet terugverdiend wordt. Dat is de reden dat deze pagina bestaat. Hoe wij geld verdienen, leest u op [de pagina over ons](/over-ons/).
 
@@ -83,13 +95,13 @@ Een thuisbatterij is in onze berekening niet geschikt voor huishoudens die:
 - geen of weinig zonnepanelen hebben, waardoor er nauwelijks zonne-overschot is om op te slaan;
 - een relatief laag jaarverbruik hebben, waardoor de besparing per jaar te klein is om de investering te rechtvaardigen.
 
-Betaalt u terugleverkosten aan uw energieleverancier? Dan wordt zelfverbruik iets waardevoller, want die kosten vermijdt u. Onze berekening rekent daar al mee. De fundamentele beperking — geen arbitrage mogelijk bij een vast contract — verandert er niet door. Meer over hoe terugleverkosten werken leest u op [de pagina over terugleverkosten](/terugleverkosten/).
+Betaalt u terugleverkosten aan uw energieleverancier? Dan wordt zelfverbruik iets waardevoller, want die kosten vermijdt u deels. Dat voordeel zit niet in de besparing die onze rekenaar voor de batterij berekent; bij een leverancier met terugleverkosten valt de uitkomst dus eerder iets gunstiger uit dan wij tonen. De fundamentele beperking — geen arbitrage mogelijk bij een vast contract — verandert er niet door. Meer over hoe terugleverkosten werken leest u op [de pagina over terugleverkosten](/terugleverkosten/).
 
 ## Welke stap wel verschil maakt
 
 Als u de opbrengst van een thuisbatterij wilt verbeteren, is het overstappen naar een dynamisch energiecontract de meest directe ingreep. Met een dynamisch contract krijgt de batterij toegang tot de tweede opbrengstbron: prijsarbitrage op basis van uurprijzen.
 
-In onze berekening geldt voor het dynamische scenario een benutbaarheidsfactor van 75 procent: niet elk uur biedt een zinvol prijsverschil, en de batterij kan ook niet onbeperkt laden en ontladen. Ook dat is een aanname — wat u werkelijk haalt, hangt af van uw contract, van de laad- en ontlaadstrategie van uw systeem en van hoe de prijzen zich ontwikkelen.
+In onze berekening geldt voor het dynamische scenario een benutbaarheidsfactor van {pct(BENUTBAARHEID_DYNAMISCH)}: niet elk uur biedt een zinvol prijsverschil, en de batterij kan ook niet onbeperkt laden en ontladen. Ook dat is een aanname — wat u werkelijk haalt, hangt af van uw contract, van de laad- en ontlaadstrategie van uw systeem en van hoe de prijzen zich ontwikkelen.
 
 Of een dynamisch contract met thuisbatterij in uw situatie uitkomt, hangt af van uw verbruikspatroon, uw panelenvermogen en de actuele marktprijzen. Dat rekent u na via [de rekenaar](/). Meer achtergrondinformatie over dynamische contracten in combinatie met zonnepanelen leest u op [de pagina over dynamische contracten met zonnepanelen](/dynamisch-energiecontract-met-zonnepanelen/).
 
@@ -107,5 +119,6 @@ Wilt u de berekening voor uw eigen situatie zien? Vul uw gegevens in via [de rek
 - Toelichting op de drie grenzen in het rendementsmodel: [/thuisbatterij-rendement/](/thuisbatterij-rendement/)
 - Achtergrond bij terugleverkosten: [/terugleverkosten/](/terugleverkosten/)
 - Dynamisch contract met zonnepanelen: [/dynamisch-energiecontract-met-zonnepanelen/](/dynamisch-energiecontract-met-zonnepanelen/)
+- Milieu Centraal, "Thuisbatterij: zonne-energie opslaan" — over de terugverdientijd: [milieucentraal.nl](https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/)
 
-Deze pagina is voor het laatst gecontroleerd op 8 oktober 2026.
+Deze pagina is voor het laatst gecontroleerd op 2 december 2026.

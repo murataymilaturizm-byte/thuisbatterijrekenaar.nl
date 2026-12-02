@@ -18,6 +18,7 @@ import {
   DOD_BRUIKBAAR,
   LEVENSDUUR_JAAR,
   LEVERINGSTARIEF_KWH,
+  ROUND_TRIP_RENDEMENT,
   TERUGLEVERVERGOEDING_KWH,
 } from './constants';
 
@@ -61,6 +62,14 @@ export const AFGELEIDE_WAARDEN: AfgeleideWaarde[] = [
     herbereken: () => Math.round((LEVERINGSTARIEF_KWH - TERUGLEVERVERGOEDING_KWH) * 100) / 100,
   },
   {
+    tekst: '0,19 euro',
+    paginas: ['thuisbatterij-bij-vast-contract.mdx'],
+    afleiding:
+      '(LEVERINGSTARIEF_KWH − TERUGLEVERVERGOEDING_KWH) × ROUND_TRIP_RENDEMENT (besparing per verschoven kWh, zoals de motor rekent)',
+    herbereken: () =>
+      Math.round((LEVERINGSTARIEF_KWH - TERUGLEVERVERGOEDING_KWH) * ROUND_TRIP_RENDEMENT * 100) / 100,
+  },
+  {
     tekst: '3.950 euro',
     paginas: ['thuisbatterij-bij-vast-contract.mdx'],
     afleiding: '5 × BATTERIJ_PRIJS_PER_KWH + BATTERIJ_VASTE_KOSTEN',
@@ -101,11 +110,15 @@ export const AFGELEIDE_WAARDEN: AfgeleideWaarde[] = [
     // Bewust het FOUTE getal: de pagina laat zien waar je uitkomt als je het
     // verlies lineair uitrekent. Ook dat volgt uit de constante, dus het moet
     // meeveranderen — anders klopt het tegenvoorbeeld niet meer.
-    tekst: '70 procent',
+    // Zelfde telling als de motor: in jaar 15 zijn er 14 jaren verlies
+    // verstreken (exponent N − 1). Tot 2 december 2026 stond hier
+    // LEVENSDUUR_JAAR × DEGRADATIE_PER_JAAR (70 procent): dat vergeleek 15
+    // jaren lineair met 14 jaren samengesteld.
+    tekst: '72 procent',
     paginas: ['thuisbatterij-levensduur-en-degradatie.mdx'],
     afleiding:
-      '(1 − LEVENSDUUR_JAAR × DEGRADATIE_PER_JAAR) × 100 — de lineaire uitkomst, als tegenvoorbeeld',
-    herbereken: () => Math.round((1 - LEVENSDUUR_JAAR * DEGRADATIE_PER_JAAR) * 100),
+      '(1 − (LEVENSDUUR_JAAR − 1) × DEGRADATIE_PER_JAAR) × 100 — de lineaire uitkomst in jaar 15, als tegenvoorbeeld',
+    herbereken: () => Math.round((1 - (LEVENSDUUR_JAAR - 1) * DEGRADATIE_PER_JAAR) * 100),
   },
 ];
 
@@ -127,6 +140,18 @@ export const TEKSTUELE_WAARDEN: TekstueleWaarde[] = [
     paginas: ['btw-thuisbatterij.mdx'],
     wat: 'Aandeel privégebruik in het rekenvoorbeeld van de Belastingdienst bij de correctie privégebruik',
     bron: 'https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw',
+  },
+  {
+    tekst: '2 kWh',
+    paginas: ['welke-capaciteit-thuisbatterij.mdx'],
+    wat: 'Capaciteit van een kleine thuisaccu volgens Milieu Centraal ("Een kleine thuisaccu slaat 2 kWh aan elektrische energie op")',
+    bron: 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/',
+  },
+  {
+    tekst: '20 kWh',
+    paginas: ['welke-capaciteit-thuisbatterij.mdx'],
+    wat: 'Capaciteit van een grote thuisaccu volgens Milieu Centraal ("een grote ongeveer 20 kWh")',
+    bron: 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/',
   },
   {
     tekst: '100%',
