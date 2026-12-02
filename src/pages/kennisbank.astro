@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CLUSTERS } from '../config/clusters';
 import { breadcrumbSchema, organizationSchema } from '../lib/seo/jsonld';
+import leveranciersJson from '../data/leveranciers.json';
 
 const title = 'Kennisbank: alles over thuisbatterijen | Thuisbatterijrekenaar';
 const description =
@@ -47,9 +48,19 @@ const dataItems: KennisbankItem[] = [
   },
   {
     url: '/terugleververgoeding-vergelijken/',
-    titel: 'Terugleververgoeding vergelijken per leverancier',
-    beschrijving:
-      'Wat krijgt u per kWh voor teruggeleverde stroom? Geverifieerde tarieven per leverancier, met peildatum.',
+    // Zelfde voorwaarde als op de pagina zelf: zonder geverifieerde rijen
+    // geen belofte van tarieven per leverancier.
+    ...(leveranciersJson.length > 0
+      ? {
+          titel: 'Terugleververgoeding vergelijken per leverancier',
+          beschrijving:
+            'Wat krijgt u per kWh voor teruggeleverde stroom? Geverifieerde tarieven per leverancier, met peildatum.',
+        }
+      : {
+          titel: 'Terugleververgoeding vergelijken: waar let u op?',
+          beschrijving:
+            'Vergoeding, terugleverkosten en leveringstarief bepalen samen wat u overhoudt — zo beoordeelt u uw eigen contract.',
+        }),
   },
 ];
 

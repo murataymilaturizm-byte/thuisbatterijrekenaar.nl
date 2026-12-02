@@ -9,9 +9,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 /**
  * <lastmod> per URL voor de sitemap — alleen waar we een échte datum hebben.
- * Kennisbankpagina's: frontmatter `gecontroleerd` (inhoudelijk nagelopen),
- * anders `gepubliceerd` — dezelfde datum die dateModified in het schema
- * vult. /stroomprijzen-vandaag/ verandert elke build (dagelijkse prijzen) en
+ * Kennisbankpagina's: frontmatter `gecontroleerd` (inhoudelijk nagelopen) —
+ * dezelfde datum die dateModified in het Article-schema vult. Zonder
+ * `gecontroleerd` geen lastmod: het schema valt dan terug op
+ * LAATST_BIJGEWERKT, en twee verschillende datums zouden elkaar tegenspreken. /stroomprijzen-vandaag/ verandert elke build (dagelijkse prijzen) en
  * krijgt de builddatum. Overige pagina's krijgen géén lastmod: een verzonnen
  * datum leert Google het veld te negeren.
  */
@@ -25,7 +26,7 @@ function lastmodPerPad() {
     const fm = tekst.split(/^---\s*$/m)[1] ?? '';
     const veld = (/** @type {string} */ naam) =>
       fm.match(new RegExp(`^${naam}:\\s*['"]?(\\d{4}-\\d{2}-\\d{2})`, 'm'))?.[1];
-    const datum = veld('gecontroleerd') ?? veld('gepubliceerd');
+    const datum = veld('gecontroleerd');
     if (datum) kaart.set(`/${bestand.replace(/\.mdx$/, '')}/`, datum);
   }
   kaart.set('/stroomprijzen-vandaag/', new Date().toISOString().slice(0, 10));
