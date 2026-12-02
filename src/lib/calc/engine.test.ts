@@ -14,7 +14,7 @@ import {
   ROUND_TRIP_RENDEMENT,
   SEIZOENSBENUTTING,
   TERUGLEVERKOSTEN_JAAR,
-  TERUGLEVERVERGOEDING_AANDEEL,
+  TERUGLEVERVERGOEDING_KWH,
   VERBRUIK_BASIS_HUISHOUDEN,
   VERBRUIK_PER_PERSOON,
 } from '../../config/constants';
@@ -55,7 +55,7 @@ describe('bereken — normaal scenario (vast contract)', () => {
   });
 
   it('berekent verlies na 2027 met terugleverkosten', () => {
-    const vergoeding = LEVERINGSTARIEF_KWH * TERUGLEVERVERGOEDING_AANDEEL;
+    const vergoeding = TERUGLEVERVERGOEDING_KWH;
     const verwacht =
       r.terugleveringKwh * (LEVERINGSTARIEF_KWH - vergoeding) + TERUGLEVERKOSTEN_JAAR;
     expect(r.verliesNa2027).toBeCloseTo(verwacht, 5);
@@ -128,7 +128,7 @@ describe('bereken — grenzen', () => {
 describe('round-trip rendement', () => {
   it('verlaagt de besparing uit zelfverbruik met het round-trip verlies', () => {
     const r = bereken(basisInput);
-    const marge = LEVERINGSTARIEF_KWH * (1 - TERUGLEVERVERGOEDING_AANDEEL);
+    const marge = LEVERINGSTARIEF_KWH - TERUGLEVERVERGOEDING_KWH;
     const zonderVerlies = r.extraZelfverbruikKwh * marge;
     expect(r.besparingZelfverbruik).toBeCloseTo(zonderVerlies * ROUND_TRIP_RENDEMENT, 5);
     expect(r.besparingZelfverbruik).toBeLessThan(zonderVerlies);

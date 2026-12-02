@@ -66,7 +66,7 @@ export default function ResultScreen({
       {/* a) Drie grote getallen */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl bg-red-50 p-5 text-center">
-          <p className="text-sm font-medium text-red-800">Uw verlies vanaf 2027</p>
+          <p className="text-sm font-medium text-red-800">Uw verlies zonder saldering</p>
           <p className="mt-1 text-3xl font-extrabold text-red-700">
             {fmtEuro(result.verliesNa2027)}
           </p>
@@ -98,8 +98,8 @@ export default function ResultScreen({
         Berekend op basis van{' '}
         <a href="/uitgangspunten/" className="underline">
           onze uitgangspunten
-        </a>{' '}
-        en de marktprijzen van de afgelopen 90 dagen. Uw werkelijke opbrengst
+        </a>
+        {wasDynamisch ? ' en de marktprijzen van de afgelopen 90 dagen' : ''}. Uw werkelijke opbrengst
         hangt af van uw verbruikspatroon en de energiemarkt.
       </p>
 
@@ -213,8 +213,8 @@ export default function ResultScreen({
       <div className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-700">
         <p className="font-semibold text-slate-800">Wat is zeker en wat niet?</p>
         <p className="mt-2">
-          Het exacte bedrag in euro&rsquo;s is een schatting. Wij rekenen met
-          marktprijzen van de afgelopen 90 dagen; die veranderen.
+          Het exacte bedrag in euro&rsquo;s is een schatting: tarieven en
+          prijzen veranderen.
         </p>
         <p className="mt-2">
           Wat wél robuust is, is de conclusie. Of een thuisbatterij bij u
@@ -368,7 +368,7 @@ export default function ResultScreen({
         </summary>
         <div className="mt-3 space-y-2 text-sm text-slate-600">
           <p>
-            Alle aannames zijn gebaseerd op openbare bronnen. Laatst bijgewerkt:{' '}
+            Elke aanname is herleid tot een openbare bron of als eigen aanname gemarkeerd. Laatst bijgewerkt:{' '}
             <strong>{fmtDatum(LAATST_BIJGEWERKT)}</strong>. Zie ook{' '}
             <a href="/uitgangspunten/" className="underline">
               de volledige toelichting

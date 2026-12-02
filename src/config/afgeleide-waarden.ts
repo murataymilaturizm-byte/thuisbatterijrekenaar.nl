@@ -18,7 +18,7 @@ import {
   DOD_BRUIKBAAR,
   LEVENSDUUR_JAAR,
   LEVERINGSTARIEF_KWH,
-  TERUGLEVERVERGOEDING_AANDEEL,
+  TERUGLEVERVERGOEDING_KWH,
 } from './constants';
 
 /**
@@ -48,10 +48,17 @@ export interface AfgeleideWaarde {
 
 export const AFGELEIDE_WAARDEN: AfgeleideWaarde[] = [
   {
-    tekst: '0,14 euro',
+    tekst: '0,07 euro',
     paginas: ['thuisbatterij-bij-vast-contract.mdx'],
-    afleiding: 'LEVERINGSTARIEF_KWH × TERUGLEVERVERGOEDING_AANDEEL',
-    herbereken: () => LEVERINGSTARIEF_KWH * TERUGLEVERVERGOEDING_AANDEEL,
+    afleiding: 'TERUGLEVERVERGOEDING_AANDEEL × kaal leveringstarief (zonder energiebelasting en btw)',
+    // Op hele centen, zoals de tekst (en euro()) het schrijft.
+    herbereken: () => Math.round(TERUGLEVERVERGOEDING_KWH * 100) / 100,
+  },
+  {
+    tekst: '0,21 euro',
+    paginas: ['thuisbatterij-bij-vast-contract.mdx'],
+    afleiding: 'LEVERINGSTARIEF_KWH − TERUGLEVERVERGOEDING_KWH (marge per opgeslagen kWh)',
+    herbereken: () => Math.round((LEVERINGSTARIEF_KWH - TERUGLEVERVERGOEDING_KWH) * 100) / 100,
   },
   {
     tekst: '3.950 euro',

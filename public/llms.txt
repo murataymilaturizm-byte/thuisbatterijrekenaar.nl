@@ -46,8 +46,9 @@ Sıtkı Murat Oğrak.
    gemiddelde specifieke opbrengst.
 2. Het deel dat direct wordt zelfverbruikt volgt uit de huishoudsituatie
    (overdag thuis, elektrische auto, warmtepomp); de rest is teruglevering.
-3. Het verlies vanaf 2027 is het verschil tussen leveringstarief en
-   terugleververgoeding over die teruglevering, plus vaste terugleverkosten.
+3. Het verlies zonder saldering is het verschil tussen leveringstarief
+   (incl. belastingen) en terugleververgoeding (wettelijk minimum tot
+   1 januari 2030: 50% van het kale tarief) over die teruglevering, plus vaste terugleverkosten.
 4. De extra opbrengst van een batterij is fysiek begrensd door de kleinste van
    drie grenzen: het dagelijkse overschot, de bruikbare batterijcapaciteit en
    het verbruik buiten zonuren — met een seizoenscorrectie voor de winter.
@@ -60,10 +61,12 @@ Sıtkı Murat Oğrak.
    Verdient geen enkele grootte zich binnen de levensduur terug, dan meldt de
    rekenaar dat expliciet.
 
-Alle numerieke aannames staan op één pagina, met bron en datum per aanname:
+Alle numerieke aannames staan op één pagina, met per aanname een bron of de
+vermelding dat het een eigen aanname is:
 [Uitgangspunten](https://thuisbatterijrekenaar.nl/uitgangspunten/)
-Het model is gekalibreerd tegen drie externe rekenbronnen en valt binnen hun
-bandbreedte, aan de voorzichtige kant. Opbrengsten uit de onbalansmarkt of
+Het model is in augustus 2026 vergeleken met drie openbare rekenvoorbeelden;
+de uitkomst valt binnen hun gezamenlijke bandbreedte (hoger dan twee van de
+drie, lager dan de hoogste). Opbrengsten uit de onbalansmarkt of
 netdiensten (FCR) rekenen wij bewust niet mee.
 
 ## Data-actualiteit
@@ -74,7 +77,7 @@ netdiensten (FCR) rekenen wij bewust niet mee.
   deze data toont, vermeldt de ophaaldatum. Faalt de bron, dan blijft de laatst
   bekende dataset staan en toont de site een waarschuwing zodra die ouder is
   dan 48 uur.
-- Redactionele pagina's: elke pagina toont "laatst gecontroleerd" in de tekst
+- Artikelen tonen "laatst gecontroleerd" in de tekst
   én in het `dateModified`-veld van het Article-schema.
 
 ## Welke pagina welke vraag beantwoordt

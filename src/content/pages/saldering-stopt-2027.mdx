@@ -21,9 +21,10 @@ faq:
   - vraag: 'Krijg ik na 2027 nog geld voor stroom die ik teruglever?'
     antwoord: >-
       Ja, maar minder dan nu. Energieleveranciers moeten een redelijke
-      vergoeding betalen. Tot en met 2030 geldt een wettelijk minimum als
-      aandeel van het leveringstarief, maar dat is aanzienlijk lager dan wat
-      salderen u opleverde.
+      vergoeding betalen. Tot 1 januari 2030 is die wettelijk minimaal 50
+      procent van het kale leveringstarief, dus het tarief zonder
+      energiebelasting en btw. Dat is aanzienlijk minder dan wat salderen u
+      opleverde.
   - vraag: 'Zijn zonnepanelen na 2027 nog rendabel?'
     antwoord: >-
       In de meeste situaties wel, maar het rendement daalt. Stroom die u
@@ -46,6 +47,7 @@ faq:
 import {
   LEVERINGSTARIEF_KWH,
   TERUGLEVERVERGOEDING_AANDEEL,
+  TERUGLEVERVERGOEDING_KWH,
   euro,
   pct,
 } from '../../config/constants';
@@ -81,8 +83,10 @@ uw verbruik. Er ontstaan dan twee gescheiden geldstromen:
   {euro(LEVERINGSTARIEF_KWH)} per kWh).
 - **Stroom die u teruglevert** levert alleen nog een terugleververgoeding
   op. Leveranciers zijn verplicht daarvoor een redelijke vergoeding te
-  betalen; tot en met 2030 geldt een wettelijk minimum van
-  {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het leveringstarief.
+  betalen. Tot 1 januari 2030 is die minimaal
+  {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale leveringstarief: het tarief
+  zonder energiebelasting en btw. In onze berekening komt dat neer op
+  {euro(TERUGLEVERVERGOEDING_KWH)} per kWh.
 
 Het verschil tussen die twee bedragen is uw verlies per teruggeleverde
 kilowattuur. Bovenop dat verschil rekenen veel leveranciers tegenwoordig ook

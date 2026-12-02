@@ -45,8 +45,40 @@ export const SALDERING_EINDDATUM = '2027-01-01';
 /** Leveringstarief per kWh, incl. belastingen (indicatief gemiddelde) */
 export const LEVERINGSTARIEF_KWH = 0.28;
 
-/** Wettelijk minimum terugleververgoeding als aandeel van het leveringstarief, t/m 2030 */
+/**
+ * Energiebelasting op elektriciteit per kWh, eerste en tweede schijf, 2026,
+ * INCLUSIEF btw. Bron: Rijksoverheid, "Wat staat er op mijn energierekening?"
+ * ("Het tarief van de energiebelasting voor elektriciteit in de eerste en
+ * tweede schijf is in 2026: 11,1 cent per kWh"; bedragen incl. btw).
+ * Het tarief voor 2027 was op 2 december 2026 nog niet gepubliceerd.
+ */
+export const ENERGIEBELASTING_KWH = 0.111;
+
+/** Btw-tarief op de energierekening (Rijksoverheid: 21% over de volledige energierekening) */
+export const BTW_ENERGIE = 0.21;
+
+/**
+ * Wettelijk minimum terugleververgoeding als aandeel van het KALE
+ * leveringstarief (zonder energiebelasting en btw), geldig tot 1 januari 2030.
+ * Bron: Stb. 2025, 17, art. 2.34 lid 9 ("tot 1 januari 2030 niet minder dan
+ * 50%"); Rijksoverheid: "50% van het kale leveringstarief … Dat is het
+ * stroomtarief zonder belastingen."
+ */
 export const TERUGLEVERVERGOEDING_AANDEEL = 0.50;
+
+/** Laatste jaar waarin het wettelijke minimum geldt (tot 1 januari 2030 → t/m 2029) */
+export const TERUGLEVERVERGOEDING_MINIMUM_T_M_JAAR = 2029;
+
+/** Kaal leveringstarief per kWh: afgeleid, géén eigen aanname */
+export const KAAL_LEVERINGSTARIEF_KWH =
+  (LEVERINGSTARIEF_KWH - ENERGIEBELASTING_KWH) / (1 + BTW_ENERGIE);
+
+/**
+ * Terugleververgoeding waarmee wij rekenen: het wettelijke minimum. Na 2029
+ * vervalt dat minimum; wij rekenen over de hele levensduur met dit bedrag
+ * (AANNAME, zie /uitgangspunten/).
+ */
+export const TERUGLEVERVERGOEDING_KWH = TERUGLEVERVERGOEDING_AANDEEL * KAAL_LEVERINGSTARIEF_KWH;
 
 /** Terugleverkosten per jaar (indicatief gemiddelde over leveranciers) */
 export const TERUGLEVERKOSTEN_JAAR = 150;
@@ -165,8 +197,13 @@ export const UITGANGSPUNTEN: Uitgangspunt[] = [
   },
   {
     label: 'Zelfverbruik zonder batterij',
-    waarde: `${pct(ZELFVERBRUIK_BASIS)} (max. ${pct(ZELFVERBRUIK_CAP_ZONDER)})`,
+    waarde: pct(ZELFVERBRUIK_BASIS),
     bron: 'Milieu Centraal',
+  },
+  {
+    label: 'Extra zelfverbruik door uw situatie',
+    waarde: `overdag thuis +${Math.round(BONUS_OVERDAG_THUIS * 100)}, deels thuis +${Math.round(BONUS_DEELS_THUIS * 100)}, elektrische auto +${Math.round(BONUS_EV * 100)}, warmtepomp +${Math.round(BONUS_WARMTEPOMP * 100)} procentpunt; samen maximaal ${pct(ZELFVERBRUIK_CAP_ZONDER)}`,
+    bron: 'Eigen schatting',
   },
   {
     label: 'Bruikbare capaciteit batterij (DoD)',
@@ -186,7 +223,7 @@ export const UITGANGSPUNTEN: Uitgangspunt[] = [
   {
     label: 'Einde salderingsregeling',
     waarde: datumNl(SALDERING_EINDDATUM),
-    bron: 'Wetgeving afbouw salderingsregeling',
+    bron: 'Wet beëindiging salderingsregeling (Stb. 2025, 17)',
   },
   {
     label: 'Leveringstarief',
@@ -194,24 +231,34 @@ export const UITGANGSPUNTEN: Uitgangspunt[] = [
     bron: 'Indicatief gemiddelde',
   },
   {
+    label: 'Energiebelasting elektriciteit',
+    waarde: `${euro(ENERGIEBELASTING_KWH)} per kWh (2026, incl. ${pct(BTW_ENERGIE)} btw)`,
+    bron: 'Rijksoverheid, opbouw energierekening',
+  },
+  {
+    label: 'Kaal leveringstarief (afgeleid)',
+    waarde: `${euro(KAAL_LEVERINGSTARIEF_KWH)} per kWh (zonder energiebelasting en btw)`,
+    bron: 'Berekend uit leveringstarief, energiebelasting en btw',
+  },
+  {
     label: 'Minimale terugleververgoeding',
-    waarde: `${pct(TERUGLEVERVERGOEDING_AANDEEL)} van het leveringstarief (t/m 2030)`,
-    bron: 'Wettelijk minimum',
+    waarde: `${pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale leveringstarief = ${euro(TERUGLEVERVERGOEDING_KWH)} per kWh (wettelijk t/m ${TERUGLEVERVERGOEDING_MINIMUM_T_M_JAAR}; daarna rekenen wij met hetzelfde bedrag)`,
+    bron: 'Wet (Stb. 2025, 17) en Rijksoverheid',
   },
   {
     label: 'Terugleverkosten',
     waarde: `€ ${getalNl(TERUGLEVERKOSTEN_JAAR)} per jaar`,
-    bron: 'Indicatief gemiddelde over energieleveranciers',
+    bron: 'Eigen aanname (vast bedrag per jaar); leveranciers rekenen dit verschillend. Vanaf 1 januari 2027 staan terugleverkosten per teruggeleverde kWh op de factuur',
   },
   {
     label: 'Prijs thuisbatterij',
     waarde: `€ ${getalNl(BATTERIJ_PRIJS_PER_KWH)} per kWh + € ${getalNl(BATTERIJ_VASTE_KOSTEN)} vaste kosten, geïnstalleerd`,
-    bron: 'Indicatieve marktprijs',
+    bron: 'Eigen indicatie op basis van gangbare prijzen, niet herleid tot één bron',
   },
   {
     label: 'Verbruiksschatting',
     waarde: `${getalNl(VERBRUIK_BASIS_HUISHOUDEN)} kWh basis + ${getalNl(VERBRUIK_PER_PERSOON)} kWh per persoon`,
-    bron: 'Schatting op basis van openbare verbruikscijfers',
+    bron: 'Eigen schatting; ter vergelijking: een gemiddeld huishouden verbruikt volgens Milieu Centraal 2.430 kWh per jaar',
   },
   {
     label: 'Vermogen per zonnepaneel',
@@ -226,7 +273,7 @@ export const UITGANGSPUNTEN: Uitgangspunt[] = [
   {
     label: 'Degradatie batterij',
     waarde: `${pct(DEGRADATIE_PER_JAAR)} capaciteitsverlies per jaar`,
-    bron: 'Indicatief, op basis van fabrieksgaranties',
+    bron: 'Eigen aanname',
   },
   {
     label: 'Levensduur batterij',

@@ -55,6 +55,7 @@ import {
   LEVERINGSTARIEF_KWH,
   TERUGLEVERKOSTEN_JAAR,
   TERUGLEVERVERGOEDING_AANDEEL,
+  TERUGLEVERVERGOEDING_KWH,
   euro,
   pct,
 } from '../../config/constants';
@@ -106,9 +107,11 @@ opzet. De rekenstappen zijn wel steeds dezelfde.
 3. **Reken om naar een jaarbedrag.** Een maandbedrag vermenigvuldigt u met
    twaalf; een staffelbedrag geldt pas vanaf de grens van uw staffel.
 4. **Zet er tegenover wat u ontvangt.** Voor elke teruggeleverde kilowattuur
-   krijgt u een terugleververgoeding. In onze berekening is dat
-   {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het leveringstarief van
-   {euro(LEVERINGSTARIEF_KWH)} per kWh. Wat teruglevering u per saldo
+   krijgt u een terugleververgoeding. In onze berekening is dat het
+   wettelijke minimum: {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale
+   leveringstarief (zonder energiebelasting en btw), ofwel
+   {euro(TERUGLEVERVERGOEDING_KWH)} per kWh bij een leveringstarief van
+   {euro(LEVERINGSTARIEF_KWH)} inclusief belastingen. Wat teruglevering u per saldo
    oplevert, is die vergoeding min de terugleverkosten.
 
 Het verschil met een gewone kostenpost zit in stap 1: terugleverkosten
@@ -205,8 +208,8 @@ Voor het rendement van uw zonnepanelen telt uiteindelijk één som: wat uw
 opgewekte stroom u oplevert, minus wat het u kost. Terugleverkosten verlagen
 de opbrengst met een vast bedrag per jaar, ongeacht hoeveel zonuren er
 waren. Gecombineerd met het einde van de saldering ontstaat zo een dubbel
-effect: u krijgt straks minder voor elke teruggeleverde kWh (tot en met
-2030 minimaal {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het leveringstarief) én u betaalt een vast
+effect: u krijgt minder voor elke teruggeleverde kWh (tot 1 januari 2030
+minimaal {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale leveringstarief) én u betaalt een vast
 bedrag om überhaupt terug te mogen leveren.
 
 Hoe groter het deel van uw productie dat u zelf verbruikt, hoe kleiner beide

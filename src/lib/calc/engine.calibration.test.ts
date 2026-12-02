@@ -10,8 +10,11 @@
 //     [zwakkere ankers: dit zijn zelf ook modelschattingen,
 //      geen metingen]
 //
-// Ons model komt uit op € 611 — binnen de band, onder het sterkste
-// anker. Bij herijking weegt batterijenplan zwaarder.
+// Ons model kwam uit op € 611; sinds de correctie van de
+// terugleververgoeding (2 december 2026: 50% van het KALE tarief i.p.v. van
+// het tarief incl. belastingen) op € 697 — nog binnen de band, onder het
+// sterkste anker, maar dicht tegen de bovengrens. Bij herijking weegt
+// batterijenplan zwaarder.
 //
 // Ons model hoort binnen deze band te vallen. Valt het erbuiten,
 // dan klopt het model niet — pas het model aan, niet deze test.

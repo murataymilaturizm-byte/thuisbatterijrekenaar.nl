@@ -21,7 +21,7 @@ import {
   BONUS_EV,
   BONUS_WARMTEPOMP,
   LEVERINGSTARIEF_KWH,
-  TERUGLEVERVERGOEDING_AANDEEL,
+  TERUGLEVERVERGOEDING_KWH,
   TERUGLEVERKOSTEN_JAAR,
   BATTERIJ_PRIJS_PER_KWH,
   BATTERIJ_VASTE_KOSTEN,
@@ -205,7 +205,7 @@ export function bereken(input: CalcInput, marktData?: MarktData): CalcResult {
   const ratioZonderBatterij = berekenRatioZonder(input);
   const zelfverbruikKwh = Math.min(jaarProductieKwh * ratioZonderBatterij, jaarVerbruikKwh);
   const terugleveringKwh = Math.max(0, jaarProductieKwh - zelfverbruikKwh);
-  const terugleververgoedingPerKwh = LEVERINGSTARIEF_KWH * TERUGLEVERVERGOEDING_AANDEEL;
+  const terugleververgoedingPerKwh = TERUGLEVERVERGOEDING_KWH;
   const verliesNa2027 =
     terugleveringKwh * (LEVERINGSTARIEF_KWH - terugleververgoedingPerKwh) +
     TERUGLEVERKOSTEN_JAAR;

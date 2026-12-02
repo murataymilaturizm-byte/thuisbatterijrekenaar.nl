@@ -3,6 +3,7 @@ import {
   LAATST_BIJGEWERKT,
   LEVERANCIER_DATA_MAX_LEEFTIJD_DAGEN,
   TERUGLEVERVERGOEDING_AANDEEL,
+  TERUGLEVERVERGOEDING_KWH,
   datumNl,
   euro,
   pct,
@@ -81,7 +82,7 @@ const faqAlles: (FaqItem & { alleenMetTabel?: boolean })[] = [
   {
     vraag: 'Is er een wettelijk minimum voor de terugleververgoeding?',
     antwoord:
-      'Ja. Na het einde van de saldering geldt tot en met 2030 een wettelijk minimum als aandeel van het leveringstarief. In onze berekeningen hanteren wij dat minimum als conservatief uitgangspunt — dat is onze eigen aanname, geen leverancierstarief.',
+      'Ja. Vanaf het einde van de saldering tot 1 januari 2030 moet de vergoeding minimaal 50% van het kale leveringstarief zijn: het tarief zonder energiebelasting en btw. Daarna vervalt dit wettelijke minimum. In onze berekeningen rekenen wij met dat minimum — dat is onze eigen aanname, geen leverancierstarief.',
   },
   {
     vraag: 'Hoe controleren jullie de gegevens in de tabel?',
@@ -248,9 +249,11 @@ const jsonLd = [
       </li>
     </ul>
     <p>
-      In onze <a href="/" class="underline">rekenaar</a> hanteren wij als
-      conservatief uitgangspunt het wettelijke minimum:
-      {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het leveringstarief.
+      In onze <a href="/" class="underline">rekenaar</a> rekenen wij met het
+      wettelijke minimum: {pct(TERUGLEVERVERGOEDING_AANDEEL)} van het kale
+      leveringstarief (zonder energiebelasting en btw), ofwel
+      {euro(TERUGLEVERVERGOEDING_KWH)} per kWh. Dat minimum geldt tot
+      1 januari 2030; daarna rekenen wij met hetzelfde bedrag.
       <strong>Dat is onze eigen aanname</strong> — geen tarief van een
       leverancier. Krijgt u bij uw leverancier meer, dan valt uw werkelijke
       vergoeding hoger uit dan onze berekening.
