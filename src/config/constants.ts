@@ -6,7 +6,7 @@
  * Elke wijziging hier: LAATST_BIJGEWERKT mee updaten.
  */
 
-export const LAATST_BIJGEWERKT = '2026-08-15';
+export const LAATST_BIJGEWERKT = '2026-12-02';
 
 // ── Zonnepanelen / opbrengst ────────────────────────────────────────────────
 
@@ -50,7 +50,8 @@ export const LEVERINGSTARIEF_KWH = 0.28;
  * INCLUSIEF btw. Bron: Rijksoverheid, "Wat staat er op mijn energierekening?"
  * ("Het tarief van de energiebelasting voor elektriciteit in de eerste en
  * tweede schijf is in 2026: 11,1 cent per kWh"; bedragen incl. btw).
- * Het tarief voor 2027 was op 2 december 2026 nog niet gepubliceerd.
+ * Het tarief voor 2027 hebben wij op 2 december 2026 nog niet bij een
+ * officiële bron gevonden; herijken zodra dat wel zo is.
  */
 export const ENERGIEBELASTING_KWH = 0.111;
 
@@ -232,12 +233,12 @@ export const UITGANGSPUNTEN: Uitgangspunt[] = [
   },
   {
     label: 'Energiebelasting elektriciteit',
-    waarde: `${euro(ENERGIEBELASTING_KWH)} per kWh (2026, incl. ${pct(BTW_ENERGIE)} btw)`,
+    waarde: `€ ${ENERGIEBELASTING_KWH.toFixed(3).replace('.', ',')} per kWh (2026, incl. ${pct(BTW_ENERGIE)} btw)`,
     bron: 'Rijksoverheid, opbouw energierekening',
   },
   {
     label: 'Kaal leveringstarief (afgeleid)',
-    waarde: `${euro(KAAL_LEVERINGSTARIEF_KWH)} per kWh (zonder energiebelasting en btw)`,
+    waarde: `${euro(KAAL_LEVERINGSTARIEF_KWH)} per kWh (zonder energiebelasting en btw; dit is niet de vergoeding)`,
     bron: 'Berekend uit leveringstarief, energiebelasting en btw',
   },
   {

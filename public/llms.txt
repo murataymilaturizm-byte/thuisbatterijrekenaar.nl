@@ -48,7 +48,8 @@ Sıtkı Murat Oğrak.
    (overdag thuis, elektrische auto, warmtepomp); de rest is teruglevering.
 3. Het verlies zonder saldering is het verschil tussen leveringstarief
    (incl. belastingen) en terugleververgoeding (wettelijk minimum tot
-   1 januari 2030: 50% van het kale tarief) over die teruglevering, plus vaste terugleverkosten.
+   1 januari 2030: 50% van het kale tarief) over die teruglevering, plus terugleverkosten (als
+   vast bedrag per jaar, een eigen aanname).
 4. De extra opbrengst van een batterij is fysiek begrensd door de kleinste van
    drie grenzen: het dagelijkse overschot, de bruikbare batterijcapaciteit en
    het verbruik buiten zonuren — met een seizoenscorrectie voor de winter.
@@ -64,9 +65,9 @@ Sıtkı Murat Oğrak.
 Alle numerieke aannames staan op één pagina, met per aanname een bron of de
 vermelding dat het een eigen aanname is:
 [Uitgangspunten](https://thuisbatterijrekenaar.nl/uitgangspunten/)
-Het model is in augustus 2026 vergeleken met drie openbare rekenvoorbeelden;
-de uitkomst valt binnen hun gezamenlijke bandbreedte (hoger dan twee van de
-drie, lager dan de hoogste). Opbrengsten uit de onbalansmarkt of
+Het model is vergeleken met drie openbare rekenvoorbeelden (geraadpleegd in
+augustus 2026); de uitkomst valt binnen hun gezamenlijke bandbreedte, aan de
+bovenkant (hoger dan twee van de drie, lager dan de hoogste). Opbrengsten uit de onbalansmarkt of
 netdiensten (FCR) rekenen wij bewust niet mee.
 
 ## Data-actualiteit
