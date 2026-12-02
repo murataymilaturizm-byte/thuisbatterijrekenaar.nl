@@ -46,7 +46,7 @@ faq:
 ---
 
 import prijsData from '../../data/prices.json';
-import { euro } from '../../config/constants';
+import { BENUTBAARHEID_DYNAMISCH, euro, pct } from '../../config/constants';
 
 Heeft u wél zonnepanelen? Lees dan
 [het rendement van een thuisbatterij](/thuisbatterij-rendement/) — deze
@@ -85,7 +85,7 @@ De theoretische spread haalt u nooit volledig binnen. Drie remmen:
   rekenen met een indicatief rendement van 90%.
 - **Benutbaarheid.** Niet elke dag is de volle spread beschikbaar op de
   momenten dat uw batterij kan laden en ontladen; wij rekenen daarom met
-  een benuttingsfactor van 60% — bewust conservatief.
+  een benuttingsfactor van {pct(BENUTBAARHEID_DYNAMISCH)} — bewust conservatief.
 - **Belastingen.** Over stroom die u uit het net laadt, betaalt u
   energiebelasting die u niet terugkrijgt. Dit is het
   [dubbele-energiebelastingprobleem](/dubbele-energiebelasting-thuisbatterij/),

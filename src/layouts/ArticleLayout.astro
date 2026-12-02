@@ -69,7 +69,12 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={jsonLd}
+  artikel={{ gepubliceerd, gewijzigd }}
+>
   <nav aria-label="Kruimelpad" class="mb-4 text-sm text-slate-500">
     <ol class="flex flex-wrap items-center gap-x-2">
       {

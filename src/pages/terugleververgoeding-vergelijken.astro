@@ -27,12 +27,23 @@ import {
 import type { FaqItem } from '../lib/seo/jsonld';
 import { clusterTitel, clusterUrl } from '../config/clusters';
 
-const title = 'Terugleververgoeding vergelijken per leverancier | Thuisbatterijrekenaar';
-const description =
-  'Wat krijgt u per kWh voor teruggeleverde zonnestroom? Vergelijk terugleververgoedingen en terugleverkosten per leverancier — met verificatiedatum per rij.';
-
 // Expliciet typen: lege JSON-arrays zouden anders never[] opleveren
 const leveranciers: Leverancier[] = leveranciersJson;
+
+// Zolang er geen geverifieerde leveranciersrijen zijn, belooft de pagina
+// (titel, h1, waarschuwing, FAQ) géén tabel. Komt er data bij, dan schakelt
+// alles vanzelf terug naar de vergelijkingsversie.
+const heeftTabel = leveranciers.length > 0;
+
+const title = heeftTabel
+  ? 'Terugleververgoeding vergelijken per leverancier | Thuisbatterijrekenaar'
+  : 'Terugleververgoeding vergelijken: zo beoordeelt u uw contract';
+const description = heeftTabel
+  ? 'Wat krijgt u per kWh voor teruggeleverde zonnestroom? Vergelijk terugleververgoedingen en terugleverkosten per leverancier — met verificatiedatum per rij.'
+  : 'Waar let u op bij het vergelijken van terugleververgoedingen? Vergoeding, terugleverkosten en leveringstarief bepalen samen wat u overhoudt.';
+const h1 = heeftTabel
+  ? 'Terugleververgoeding vergelijken per leverancier'
+  : 'Terugleververgoeding vergelijken: waar let u op?';
 const prijsData: PrijsData = prijsDataJson;
 
 // Bayatlıksignaal wordt op BUILD-tijd berekend; de site wordt dagelijks
@@ -55,7 +66,7 @@ const prijsDatum = new Date(prijsData.opgehaaldOp).toLocaleDateString('nl-NL', {
   year: 'numeric',
 });
 
-const faq: FaqItem[] = [
+const faqAlles: (FaqItem & { alleenMetTabel?: boolean })[] = [
   {
     vraag: 'Wat is een terugleververgoeding?',
     antwoord:
@@ -65,6 +76,7 @@ const faq: FaqItem[] = [
     vraag: 'Welke leverancier heeft de hoogste terugleververgoeding?',
     antwoord:
       'Dat wisselt: leveranciers passen hun tarieven tussentijds aan en een hoge vergoeding kan samengaan met hogere kosten elders. Daarom tonen wij per leverancier de datum waarop wij de gegevens controleerden en linken wij naar de bron, zodat u het actuele tarief zelf kunt verifiëren voordat u kiest.',
+    alleenMetTabel: true,
   },
   {
     vraag: 'Is er een wettelijk minimum voor de terugleververgoeding?',
@@ -75,6 +87,7 @@ const faq: FaqItem[] = [
     vraag: 'Hoe controleren jullie de gegevens in de tabel?',
     antwoord:
       'Elke rij wordt handmatig gecontroleerd op de tarievenpagina van de leverancier zelf en krijgt een eigen verificatiedatum. Is een rij ouder dan 60 dagen, dan markeren wij die automatisch als mogelijk verouderd. Gegevens die wij niet konden verifiëren, publiceren wij niet.',
+    alleenMetTabel: true,
   },
   {
     vraag: 'Moet ik kiezen voor de leverancier met de hoogste vergoeding?',
@@ -82,11 +95,14 @@ const faq: FaqItem[] = [
       'Niet automatisch. Kijk naar het totaalplaatje: leveringstarief, vaste kosten, terugleverkosten én de vergoeding samen bepalen wat u per jaar kwijt bent of overhoudt. Een thuisbatterij verkleint bovendien de rol van de vergoeding, doordat u minder teruglevert.',
   },
 ];
+const faq: FaqItem[] = faqAlles
+  .filter((f) => heeftTabel || !f.alleenMetTabel)
+  .map(({ vraag, antwoord }) => ({ vraag, antwoord }));
 
 const jsonLd = [
   organizationSchema(),
   articleSchema({
-    titel: 'Terugleververgoeding vergelijken per leverancier',
+    titel: h1,
     beschrijving: description,
     url: new URL('/terugleververgoeding-vergelijken/', Astro.site).toString(),
     gepubliceerd: '2026-08-14',
@@ -104,7 +120,7 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-slate-900">
-    Terugleververgoeding vergelijken per leverancier
+    {h1}
   </h1>
   <p class="mb-6 text-sm text-slate-500">Laatst bijgewerkt: {datumNl(LAATST_BIJGEWERKT)}</p>
 
@@ -118,7 +134,8 @@ const jsonLd = [
     Beide verschillen sterk per leverancier — vergelijken loont.
   </p>
 
-  <!-- Bölüm A: uyarı bandı -->
+  <!-- Bölüm A: uyarı bandı (alleen als er een tabel is om naar te verwijzen) -->
+  {heeftTabel && (
   <div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4">
     <p class="font-bold text-amber-900">Let op: tarieven veranderen</p>
     <p class="mt-1 text-sm leading-relaxed text-amber-900">
@@ -129,14 +146,15 @@ const jsonLd = [
       aansprakelijk voor tussentijdse wijzigingen.
     </p>
   </div>
+  )}
 
   {
     leveranciers.length === 0 ? (
       <p class="mb-8 rounded-lg border border-slate-200 bg-white p-5 leading-relaxed text-slate-700">
-        Wij zijn bezig met het verifiëren van de gegevens per leverancier.
-        Zodra een leverancier is gecontroleerd, verschijnt die hier — met de
-        datum van controle erbij. Tot die tijd leest u hieronder hoe u uw
-        eigen contract beoordeelt.
+        Een overzicht per leverancier publiceren wij pas als wij de tarieven
+        zelf op de website van de leverancier hebben gecontroleerd — met de
+        datum van controle erbij. Zo'n overzicht staat hier nu nog niet.
+        Hieronder leest u hoe u uw eigen contract beoordeelt.
       </p>
     ) : (
       <div class="mb-8 overflow-x-auto rounded-lg border border-slate-200 bg-white">

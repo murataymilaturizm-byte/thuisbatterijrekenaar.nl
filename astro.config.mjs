@@ -5,6 +5,33 @@ import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, readFileSync } from 'node:fs';
+
+/**
+ * <lastmod> per URL voor de sitemap — alleen waar we een échte datum hebben.
+ * Kennisbankpagina's: frontmatter `gecontroleerd` (inhoudelijk nagelopen),
+ * anders `gepubliceerd` — dezelfde datum die dateModified in het schema
+ * vult. /stroomprijzen-vandaag/ verandert elke build (dagelijkse prijzen) en
+ * krijgt de builddatum. Overige pagina's krijgen géén lastmod: een verzonnen
+ * datum leert Google het veld te negeren.
+ */
+function lastmodPerPad() {
+  /** @type {Map<string, string>} */
+  const kaart = new Map();
+  const map = new URL('./src/content/pages/', import.meta.url);
+  for (const bestand of readdirSync(map)) {
+    if (!bestand.endsWith('.mdx') || bestand.startsWith('_')) continue;
+    const tekst = readFileSync(new URL(bestand, map), 'utf-8');
+    const fm = tekst.split(/^---\s*$/m)[1] ?? '';
+    const veld = (/** @type {string} */ naam) =>
+      fm.match(new RegExp(`^${naam}:\\s*['"]?(\\d{4}-\\d{2}-\\d{2})`, 'm'))?.[1];
+    const datum = veld('gecontroleerd') ?? veld('gepubliceerd');
+    if (datum) kaart.set(`/${bestand.replace(/\.mdx$/, '')}/`, datum);
+  }
+  kaart.set('/stroomprijzen-vandaag/', new Date().toISOString().slice(0, 10));
+  return kaart;
+}
+const LASTMOD = lastmodPerPad();
 
 /**
  * Interne werkpagina's (zoals /concepten) bestaan alleen tijdens ontwikkeling
@@ -50,7 +77,13 @@ export default defineConfig({
     internePaginas(),
     // Extra vangnet: mocht de pagina ooit tóch gebouwd worden, dan blijft ze
     // uit de sitemap (net als de noindex-tag en de robots.txt-regel).
-    sitemap({ filter: (page) => !page.includes('/concepten') }),
+    sitemap({
+      filter: (page) => !page.includes('/concepten'),
+      serialize(item) {
+        const datum = LASTMOD.get(new URL(item.url).pathname);
+        return datum ? { ...item, lastmod: datum } : item;
+      },
+    }),
   ],
 
   vite: {

@@ -1,4 +1,6 @@
 # thuisbatterijrekenaar.nl — alles toegankelijk, ook voor AI-crawlers.
+# Let op: een crawler volgt alleen de groep met zijn eigen naam en negeert
+# dan de *-groep. Daarom staat Disallow: /concepten in elke groep.
 # AI-verkeer is voor deze site een kanaal, geen verlies: onze onderscheidende
 # waarde (live marktdata, transparante rekenmethode, regelgeving) is juist
 # nuttig als bron. Alleen de interne werkpagina blijft buiten de index.
@@ -10,66 +12,87 @@ Disallow: /concepten
 # Zoekmachine-crawlers
 User-agent: Googlebot
 Allow: /
+Disallow: /concepten
 
 User-agent: Bingbot
 Allow: /
+Disallow: /concepten
 
 # AI-crawlers en -assistenten
 User-agent: GPTBot
 Allow: /
+Disallow: /concepten
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /concepten
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /concepten
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /concepten
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /concepten
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /concepten
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /concepten
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /concepten
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /concepten
 
 User-agent: Applebot
 Allow: /
+Disallow: /concepten
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /concepten
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /concepten
 
 User-agent: Meta-ExternalFetcher
 Allow: /
+Disallow: /concepten
 
 User-agent: CCBot
 Allow: /
+Disallow: /concepten
 
 User-agent: Bytespider
 Allow: /
+Disallow: /concepten
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /concepten
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /concepten
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /concepten
 
 User-agent: MistralAI-User
 Allow: /
+Disallow: /concepten
 
 Sitemap: https://thuisbatterijrekenaar.nl/sitemap-index.xml

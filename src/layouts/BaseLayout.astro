@@ -4,6 +4,7 @@ import CookieBanner from '../components/layout/CookieBanner.astro';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import { SITE } from '../config/site';
+import { websiteSchema } from '../lib/seo/jsonld';
 
 interface Props {
   title: string;
@@ -12,9 +13,13 @@ interface Props {
   jsonLd?: object[];
   /** Interne pagina's: uitsluiten van indexering (ook uit de sitemap houden) */
   noindex?: boolean;
+  /** Artikelen krijgen og:type=article met publicatie- en wijzigingsdatum */
+  artikel?: { gepubliceerd: string; gewijzigd: string };
 }
 
-const { title, description, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, jsonLd = [], noindex = false, artikel } = Astro.props;
+// WebSite staat op elke pagina; de overige blokken verwijzen er via @id naar.
+const alleJsonLd = [websiteSchema(), ...jsonLd];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 ---
@@ -42,7 +47,9 @@ const ogImage = new URL('/og-image.png', Astro.site);
     />
 
     <!-- OpenGraph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={artikel ? 'article' : 'website'} />
+    {artikel && <meta property="article:published_time" content={artikel.gepubliceerd} />}
+    {artikel && <meta property="article:modified_time" content={artikel.gewijzigd} />}
     <meta property="og:site_name" content={SITE.naam} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -59,7 +66,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta name="twitter:image" content={ogImage} />
 
     {
-      jsonLd.map((schema) => (
+      alleJsonLd.map((schema) => (
         <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
       ))
     }

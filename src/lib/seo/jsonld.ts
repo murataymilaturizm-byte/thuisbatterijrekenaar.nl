@@ -10,14 +10,42 @@ export interface FaqItem {
   antwoord: string;
 }
 
+/**
+ * Vaste @id's: elke pagina verwijst naar dezelfde eigenaar en dezelfde
+ * website, zodat zoekmachines de losse blokken tot één graaf verbinden.
+ * Bewust géén Organization: de site wordt door één persoon beheerd, er is
+ * geen rechtspersoon — een Organization zou dat ten onrechte suggereren.
+ */
+export const EIGENAAR_ID = `${SITE.url}/#eigenaar`;
+export const WEBSITE_ID = `${SITE.url}/#website`;
+const OG_IMAGE = `${SITE.url}/og-image.png`;
+
+/** Verwijzing naar de eigenaar (naam erbij voor parsers die @id niet volgen). */
+const eigenaarRef = () => ({ '@type': 'Person', '@id': EIGENAAR_ID, name: SITE.eigenaar.naam });
+
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': EIGENAAR_ID,
     name: SITE.eigenaar.naam,
-    url: SITE.url,
+    url: `${SITE.url}/over-ons/`,
+    jobTitle: SITE.eigenaar.rol,
     description:
       'Onafhankelijk beheerder van Thuisbatterijrekenaar. Verkoopt zelf geen thuisbatterijen; de rekenmethode is leverancieronafhankelijk. Samenwerkingen met energieleveranciers lopen via affiliatelinks en worden op de site vermeld.',
+  };
+}
+
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    name: SITE.naam,
+    url: `${SITE.url}/`,
+    description: SITE.beschrijving,
+    inLanguage: SITE.taal,
+    publisher: { '@id': EIGENAAR_ID },
   };
 }
 
@@ -34,11 +62,14 @@ export function articleSchema(opts: {
     headline: opts.titel,
     description: opts.beschrijving,
     url: opts.url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': opts.url },
+    isPartOf: { '@id': WEBSITE_ID },
+    image: OG_IMAGE,
     inLanguage: SITE.taal,
     datePublished: opts.gepubliceerd,
     dateModified: opts.gewijzigd ?? opts.gepubliceerd,
-    author: { '@type': 'Person', name: SITE.eigenaar.naam },
-    publisher: { '@type': 'Person', name: SITE.eigenaar.naam },
+    author: eigenaarRef(),
+    publisher: eigenaarRef(),
   };
 }
 
@@ -75,7 +106,8 @@ export function webApplicationSchema() {
       'Zegt het expliciet wanneer een thuisbatterij zich niet terugverdient',
     ],
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    author: { '@type': 'Person', name: SITE.eigenaar.naam },
+    author: eigenaarRef(),
+    isPartOf: { '@id': WEBSITE_ID },
     isAccessibleForFree: true,
   };
 }
@@ -120,8 +152,8 @@ export function datasetSchema(opts: {
     isAccessibleForFree: true,
     temporalCoverage: opts.temporalCoverage,
     dateModified: opts.dateModified,
-    creator: { '@type': 'Person', name: SITE.eigenaar.naam, url: SITE.url },
-    publisher: { '@type': 'Person', name: SITE.eigenaar.naam },
+    creator: eigenaarRef(),
+    publisher: eigenaarRef(),
     measurementTechnique: 'Day-ahead marktprijzen, opgehaald via de publieke EnergyZero-API',
     variableMeasured: [
       { '@type': 'PropertyValue', name: 'Uurprijs', unitText: 'EUR/kWh' },

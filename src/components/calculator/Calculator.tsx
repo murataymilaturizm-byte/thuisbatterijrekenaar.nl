@@ -217,12 +217,13 @@ export default function Calculator({ marktData }: CalculatorProps) {
             Wat is uw postcode?
           </legend>
           <p className="text-sm text-slate-500">
-            Alleen gebruikt om installateurs uit uw regio te vinden.
+            Uw postcode verandert de berekening niet en wordt niet opgeslagen of verstuurd.
           </p>
           <input
             type="text"
             inputMode="text"
             placeholder="1234 AB"
+            aria-label="Postcode"
             value={postcode}
             onChange={(e) => setPostcode(e.target.value)}
             className={invoer}
@@ -240,6 +241,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
             <button
               type="button"
               className={keuzeKnop(verbruikBekend)}
+              aria-pressed={verbruikBekend}
               onClick={() => setVerbruikBekend(true)}
             >
               Ik weet het (kWh)
@@ -247,6 +249,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
             <button
               type="button"
               className={keuzeKnop(!verbruikBekend)}
+              aria-pressed={!verbruikBekend}
               onClick={() => setVerbruikBekend(false)}
             >
               Ik weet het niet
@@ -258,6 +261,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
               inputMode="numeric"
               min={1}
               placeholder="Bijv. 3500"
+              aria-label="Jaarverbruik in kWh"
               value={jaarVerbruik}
               onChange={(e) => setJaarVerbruik(e.target.value)}
               className={invoer}
@@ -273,6 +277,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
                     key={n}
                     type="button"
                     className={keuzeKnop(huishouden === n)}
+                    aria-pressed={huishouden === n}
                     onClick={() => setHuishouden(n)}
                   >
                     {n === 5 ? '5+' : n}
@@ -293,6 +298,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
             <button
               type="button"
               className={keuzeKnop(wpInvoer === 'panelen')}
+              aria-pressed={wpInvoer === 'panelen'}
               onClick={() => setWpInvoer('panelen')}
             >
               Aantal panelen
@@ -300,6 +306,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
             <button
               type="button"
               className={keuzeKnop(wpInvoer === 'wattpiek')}
+              aria-pressed={wpInvoer === 'wattpiek'}
               onClick={() => setWpInvoer('wattpiek')}
             >
               Totaal wattpiek
@@ -312,6 +319,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
                 inputMode="numeric"
                 min={1}
                 placeholder="Bijv. 10"
+                aria-label="Aantal zonnepanelen"
                 value={aantalPanelen}
                 onChange={(e) => setAantalPanelen(e.target.value)}
                 className={invoer}
@@ -326,6 +334,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
               inputMode="numeric"
               min={1}
               placeholder="Bijv. 4300"
+              aria-label="Totaal vermogen in wattpiek"
               value={wattpiek}
               onChange={(e) => setWattpiek(e.target.value)}
               className={invoer}
@@ -350,6 +359,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
               key={waarde}
               type="button"
               className={keuzeKnop(contract === waarde)}
+              aria-pressed={contract === waarde}
               onClick={() => setContract(waarde)}
             >
               {label}
@@ -374,6 +384,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
               key={waarde}
               type="button"
               className={keuzeKnop(overdagThuis === waarde)}
+              aria-pressed={overdagThuis === waarde}
               onClick={() => setOverdagThuis(waarde)}
             >
               {label}
@@ -391,6 +402,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
           <button
             type="button"
             className={keuzeKnop(heeftEV)}
+            aria-pressed={heeftEV}
             onClick={() => setHeeftEV(!heeftEV)}
           >
             Elektrische auto {heeftEV ? '✓' : ''}
@@ -398,6 +410,7 @@ export default function Calculator({ marktData }: CalculatorProps) {
           <button
             type="button"
             className={keuzeKnop(heeftWarmtepomp)}
+            aria-pressed={heeftWarmtepomp}
             onClick={() => setHeeftWarmtepomp(!heeftWarmtepomp)}
           >
             Warmtepomp {heeftWarmtepomp ? '✓' : ''}

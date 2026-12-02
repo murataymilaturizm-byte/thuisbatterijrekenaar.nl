@@ -61,7 +61,7 @@ Sıtkı Murat Oğrak.
    rekenaar dat expliciet.
 
 Alle numerieke aannames staan op één pagina, met bron en datum per aanname:
-https://thuisbatterijrekenaar.nl/uitgangspunten/
+[Uitgangspunten](https://thuisbatterijrekenaar.nl/uitgangspunten/)
 Het model is gekalibreerd tegen drie externe rekenbronnen en valt binnen hun
 bandbreedte, aan de voorzichtige kant. Opbrengsten uit de onbalansmarkt of
 netdiensten (FCR) rekenen wij bewust niet mee.
@@ -69,7 +69,8 @@ netdiensten (FCR) rekenen wij bewust niet mee.
 ## Data-actualiteit
 
 - Marktprijzen: Nederlandse day-ahead uurprijzen, dagelijks automatisch
-  ververst (cron om 04:00 UTC) via de publieke EnergyZero-API. Elke pagina die
+  ververst (om 04:00 en 14:00 UTC; de uurprijzen voor morgen
+  verschijnen na de middagrun) via de publieke EnergyZero-API. Elke pagina die
   deze data toont, vermeldt de ophaaldatum. Faalt de bron, dan blijft de laatst
   bekende dataset staan en toont de site een waarschuwing zodra die ouder is
   dan 48 uur.
@@ -78,45 +79,31 @@ netdiensten (FCR) rekenen wij bewust niet mee.
 
 ## Welke pagina welke vraag beantwoordt
 
-- https://thuisbatterijrekenaar.nl/ — De rekenaar zelf. Vraag: "wat levert een
-  thuisbatterij mij op en verdient die zich terug?"
-- https://thuisbatterijrekenaar.nl/uitgangspunten/ — Vraag: "op welke aannames
-  is die berekening gebaseerd en hoe zeker zijn die?"
-- https://thuisbatterijrekenaar.nl/stroomprijzen-vandaag/ — Vraag: "wat zijn de
-  stroomprijzen per uur vandaag en morgen, en hoe groot is de piek-dalspread?"
-  Bevat een Dataset-schema.
-- https://thuisbatterijrekenaar.nl/terugleververgoeding-vergelijken/ — Vraag:
-  "wat krijg ik per kWh voor teruggeleverde stroom?" Tarieven per leverancier
-  worden alleen getoond na eigen verificatie, met peildatum per rij.
-- https://thuisbatterijrekenaar.nl/saldering-stopt-2027/ — Vraag: "wat verandert
-  er als de salderingsregeling stopt en wat kost dat mij?"
-- https://thuisbatterijrekenaar.nl/terugleverkosten/ — Vraag: "waarom betaal ik
-  om stroom terug te leveren?"
-- https://thuisbatterijrekenaar.nl/thuisbatterij-rendement/ — Vraag: "hoe
-  berekent u het rendement van een thuisbatterij eerlijk?"
-- https://thuisbatterijrekenaar.nl/dynamisch-energiecontract-met-zonnepanelen/ —
-  Vraag: "is een dynamisch contract verstandig, en wanneer juist niet?"
-- https://thuisbatterijrekenaar.nl/btw-thuisbatterij/ — Vraag: "hoeveel btw
-  betaal ik en kan ik die terugvragen?"
-- https://thuisbatterijrekenaar.nl/dubbele-energiebelasting-thuisbatterij/ —
-  Vraag: "betaal ik twee keer energiebelasting over opgeslagen stroom?"
-- https://thuisbatterijrekenaar.nl/thuisbatterij-melden-netbeheerder/ — Vraag:
-  "moet ik mijn thuisbatterij registreren en hoe?"
-- https://thuisbatterijrekenaar.nl/thuisbatterij-installatie-eisen/ — Vraag:
-  "welke normen en erkenningen gelden bij de installatie?"
-- https://thuisbatterijrekenaar.nl/thuisbatterij-verzekering/ — Vraag: "wat moet
-  ik met mijn verzekeraar regelen?"
-- https://thuisbatterijrekenaar.nl/thuisbatterij-bij-verkoop-woning/ — Vraag:
-  "wat gebeurt er met de batterij als ik mijn huis verkoop?"
-- https://thuisbatterijrekenaar.nl/stekkerbatterij-of-thuisbatterij/ — Vraag:
-  "is een stekkerbatterij een alternatief voor een vaste thuisbatterij?"
-- https://thuisbatterijrekenaar.nl/thuisbatterij-huurwoning-en-vve/ — Vraag:
-  "mag ik een thuisbatterij plaatsen als huurder of in een VvE?"
-- https://thuisbatterijrekenaar.nl/thuisbatterij-zonder-zonnepanelen/ — Vraag:
-  "kan een thuisbatterij uit zonder zonnepanelen?"
-- https://thuisbatterijrekenaar.nl/kennisbank/ — Index van alle artikelen.
-- https://thuisbatterijrekenaar.nl/over-ons/ — Wie de site beheert en hoe die
-  wordt gefinancierd.
+- [Rekenaar](https://thuisbatterijrekenaar.nl/): De rekenaar zelf. Vraag: "wat levert een thuisbatterij mij op en verdient die zich terug?"
+- [Uitgangspunten](https://thuisbatterijrekenaar.nl/uitgangspunten/): Vraag: "op welke aannames is die berekening gebaseerd en hoe zeker zijn die?"
+- [Stroomprijzen vandaag](https://thuisbatterijrekenaar.nl/stroomprijzen-vandaag/): Vraag: "wat zijn de stroomprijzen per uur vandaag en morgen, en hoe groot is de piek-dalspread?" Bevat een Dataset-schema.
+- [Terugleververgoeding vergelijken](https://thuisbatterijrekenaar.nl/terugleververgoeding-vergelijken/): Vraag: "wat krijg ik per kWh voor teruggeleverde stroom?" Tarieven per leverancier worden alleen getoond na eigen verificatie, met peildatum per rij.
+- [Saldering stopt 2027](https://thuisbatterijrekenaar.nl/saldering-stopt-2027/): Vraag: "wat verandert er als de salderingsregeling stopt en wat kost dat mij?"
+- [Terugleverkosten](https://thuisbatterijrekenaar.nl/terugleverkosten/): Vraag: "waarom betaal ik om stroom terug te leveren?"
+- [Thuisbatterij rendement](https://thuisbatterijrekenaar.nl/thuisbatterij-rendement/): Vraag: "hoe berekent u het rendement van een thuisbatterij eerlijk?"
+- [Welke capaciteit](https://thuisbatterijrekenaar.nl/welke-capaciteit-thuisbatterij/): Vraag: "hoeveel kWh heb ik nodig, en levert een grotere batterij meer op?"
+- [Levensduur en degradatie](https://thuisbatterijrekenaar.nl/thuisbatterij-levensduur-en-degradatie/): Vraag: "hoe lang gaat een thuisbatterij mee en wat betekent capaciteitsverlies voor mijn opbrengst?"
+- [Thuisbatterij bij een vast contract](https://thuisbatterijrekenaar.nl/thuisbatterij-bij-vast-contract/): Vraag: "ik heb een vast contract — is een thuisbatterij dan zinvol?"
+- [Dynamisch energiecontract met zonnepanelen](https://thuisbatterijrekenaar.nl/dynamisch-energiecontract-met-zonnepanelen/): Vraag: "is een dynamisch contract verstandig, en wanneer juist niet?"
+- [Btw thuisbatterij](https://thuisbatterijrekenaar.nl/btw-thuisbatterij/): Vraag: "hoeveel btw betaal ik en kan ik die terugvragen?"
+- [Energiemanagementsysteem (EMS)](https://thuisbatterijrekenaar.nl/energiemanagementsysteem-ems/): Vraag: "wat doet een energiemanagementsysteem en heb ik het verplicht nodig?"
+- [Dubbele energiebelasting thuisbatterij](https://thuisbatterijrekenaar.nl/dubbele-energiebelasting-thuisbatterij/): Vraag: "betaal ik twee keer energiebelasting over opgeslagen stroom?"
+- [Thuisbatterij melden netbeheerder](https://thuisbatterijrekenaar.nl/thuisbatterij-melden-netbeheerder/): Vraag: "moet ik mijn thuisbatterij registreren en hoe?"
+- [Netcongestie](https://thuisbatterijrekenaar.nl/netcongestie-en-thuisbatterijen/): Vraag: "draagt mijn thuisbatterij bij aan een stabieler net?"
+- [Thuisbatterij installatie eisen](https://thuisbatterijrekenaar.nl/thuisbatterij-installatie-eisen/): Vraag: "welke normen en erkenningen gelden bij de installatie?"
+- [Thuisbatterij verzekering](https://thuisbatterijrekenaar.nl/thuisbatterij-verzekering/): Vraag: "wat moet ik met mijn verzekeraar regelen?"
+- [Garantie](https://thuisbatterijrekenaar.nl/garantie-thuisbatterij/): Vraag: "wat dekt de garantie op mijn thuisbatterij en wanneer vervalt die?"
+- [Thuisbatterij bij verkoop woning](https://thuisbatterijrekenaar.nl/thuisbatterij-bij-verkoop-woning/): Vraag: "wat gebeurt er met de batterij als ik mijn huis verkoop?"
+- [Stekkerbatterij of thuisbatterij](https://thuisbatterijrekenaar.nl/stekkerbatterij-of-thuisbatterij/): Vraag: "is een stekkerbatterij een alternatief voor een vaste thuisbatterij?"
+- [Thuisbatterij huurwoning en vve](https://thuisbatterijrekenaar.nl/thuisbatterij-huurwoning-en-vve/): Vraag: "mag ik een thuisbatterij plaatsen als huurder of in een VvE?"
+- [Thuisbatterij zonder zonnepanelen](https://thuisbatterijrekenaar.nl/thuisbatterij-zonder-zonnepanelen/): Vraag: "kan een thuisbatterij uit zonder zonnepanelen?"
+- [Kennisbank](https://thuisbatterijrekenaar.nl/kennisbank/): Index van alle artikelen.
+- [Over ons](https://thuisbatterijrekenaar.nl/over-ons/): Wie de site beheert en hoe die wordt gefinancierd.
 
 ## Bij citeren
 
