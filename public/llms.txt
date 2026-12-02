@@ -101,6 +101,7 @@ netdiensten (FCR) rekenen wij bewust niet mee.
 - [Netcongestie](https://thuisbatterijrekenaar.nl/netcongestie-en-thuisbatterijen/): Vraag: "draagt mijn thuisbatterij bij aan een stabieler net?"
 - [Thuisbatterij installatie eisen](https://thuisbatterijrekenaar.nl/thuisbatterij-installatie-eisen/): Vraag: "welke normen en erkenningen gelden bij de installatie?"
 - [Thuisbatterij verzekering](https://thuisbatterijrekenaar.nl/thuisbatterij-verzekering/): Vraag: "wat moet ik met mijn verzekeraar regelen?"
+- [Brandveiligheid](https://thuisbatterijrekenaar.nl/thuisbatterij-brandveiligheid/): Vraag: "is een thuisbatterij brandveilig, en waar moet ik op letten bij plaatsing?"
 - [Garantie](https://thuisbatterijrekenaar.nl/garantie-thuisbatterij/): Vraag: "wat dekt de garantie op mijn thuisbatterij en wanneer vervalt die?"
 - [Thuisbatterij bij verkoop woning](https://thuisbatterijrekenaar.nl/thuisbatterij-bij-verkoop-woning/): Vraag: "wat gebeurt er met de batterij als ik mijn huis verkoop?"
 - [Stekkerbatterij of thuisbatterij](https://thuisbatterijrekenaar.nl/stekkerbatterij-of-thuisbatterij/): Vraag: "is een stekkerbatterij een alternatief voor een vaste thuisbatterij?"
